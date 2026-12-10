@@ -1,8 +1,8 @@
 # Quran Ayat Bot
 
-Posts a random Quran verse — Arabic (Uthmani script) + English translation (Sahih International) + surah reference — to **X/Twitter** and **Threads**.
+Posts a hand-curated Quran verse — Arabic (Uthmani script) + English translation (Sahih International) + surah reference — to **Threads**, with optional **X/Twitter** support.
 
-Built to post twice daily to X and four times daily to Threads. Handles long verses without truncation by automatically threading them.
+Built to post four times daily to Threads. Every verse in the curated pool fits a single post, so nothing is ever truncated or split. Long verses are still handled by automatic threading if you use them.
 
 ```
 وَلَقَدْ صَرَّفْنَا فِى هَٰذَا ٱلْقُرْءَانِ لِيَذَّكَّرُوا۟
@@ -14,13 +14,15 @@ And We have certainly diversified for the people in this Qur'an...
 
 ## Features
 
-- **Random ayah** fetched from the free [alquran.cloud](https://alquran.cloud) API (no key needed)
+- **Curated verse pool** (`data/quran_pool.json`) — hand-reviewed verses chosen so each one is a complete, standalone devotional passage. No fragmentary verses cut mid-sentence, no punishment-narrative ayat
+- **No repeats** — a rotation ledger (`quran_posted.json`) guarantees every verse in the pool posts before any verse is reused
+- **API fallback** — if the pool file is missing, a random ayah is fetched from the free [alquran.cloud](https://alquran.cloud) API (no key needed)
 - **Uthmani script + Sahih International** translation
 - **No truncation** — long verses automatically become a thread
-  - X: reply chain (280-char limit per tweet)
   - Threads: `threadItems` thread sequence (500-char limit per post)
-- **Dual-platform** — X via the [`xurl`](https://github.com/xdevplatform/xurl) CLI, Threads via the [Zernio](https://zernio.com) API
-- **Optional retry watchdog** — detects missed slots and re-posts
+  - X: reply chain (280-char limit per tweet)
+- **Dual-platform** — Threads via the [Zernio](https://zernio.com) API, X via the [`xurl`](https://github.com/xdevplatform/xurl) CLI. Each platform posts independently: a failure on one never blocks the other
+- **Retry watchdog** — verifies against the platform (not just local state) and re-posts only genuinely missed slots
 - **Optional ayah card generator** — renders a 1080×1350 PNG with Arabic calligraphy (`quran_card.py`)
 
 ## Quick start
@@ -50,7 +52,7 @@ chmod 600 zernio_state.json
 
 ### 3. Configure X (optional)
 
-Install and authenticate the `xurl` CLI:
+X posting is **off by default**. To enable it, install and authenticate the `xurl` CLI:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/xdevplatform/xurl/main/install.sh | bash
@@ -58,16 +60,19 @@ xurl auth apps add my-app --client-id YOUR_ID --client-secret YOUR_SECRET
 xurl auth oauth2 --app my-app
 ```
 
-X posting is skipped automatically if `xurl` isn't installed.
+Then run with `--platforms x` or `--platforms both`. X posting is skipped automatically if `xurl` isn't installed.
 
 ### 4. Run it
 
 ```bash
-# Post to every configured platform
+# Post to Threads (default)
 python3 quran_bot.py
 
-# Only Threads
-python3 quran_bot.py --platforms threads
+# Preview the next verse without publishing anything
+python3 quran_bot.py --dry-run
+
+# Threads + X
+python3 quran_bot.py --platforms both
 
 # Only X
 python3 quran_bot.py --platforms x
@@ -78,11 +83,8 @@ python3 quran_bot.py --platforms x
 Cron examples (times shown in the server's local timezone — adjust to yours):
 
 ```cron
-# X + Threads twice a day
-0 8,20 * * *  cd /path/to/bot && python3 quran_bot.py
-
-# Extra Threads-only runs
-0 2,14 * * *  cd /path/to/bot && python3 quran_bot.py --platforms threads
+# Four Threads posts a day
+0 2,8,14,20 * * *  cd /path/to/bot && python3 quran_bot.py
 
 # Retry watchdog, one hour after each slot (silent when nothing is missed)
 5 3,9,15,21 * * *  cd /path/to/bot && python3 quran_retry.py
@@ -90,6 +92,8 @@ Cron examples (times shown in the server's local timezone — adjust to yours):
 
 `quran_retry.py` compares each platform's last successful post time (stored in
 `quran_state.json`) against the expected slot, and only re-posts what's missing.
+For Threads it also confirms the post exists on the platform itself, so a run
+that publishes and then dies before recording success never causes a duplicate.
 
 ## Ayah cards (optional)
 
@@ -122,8 +126,10 @@ print(features.check("raqm"))   # should be True
 
 | File | Purpose |
 |---|---|
+| `data/quran_pool.json` | The curated verse whitelist — edit this to add or remove verses |
 | `zernio_state.json` | Zernio API key + Threads account ID (**never commit**) |
 | `quran_state.json` | Last-successful-post timestamps, used by the watchdog |
+| `quran_posted.json` | Rotation ledger, so verses aren't reused until the pool cycles |
 
 ## How the threading works
 

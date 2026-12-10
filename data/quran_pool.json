@@ -1,0 +1,938 @@
+{
+ "version": 1,
+ "curated_at": "2026-12-10T13:41:55+00:00",
+ "note": "Hand-reviewed whitelist for Threads (@dailyquranic.verses). X posting is disabled (2026-12-10), so verses use the Threads limit: every verse is <=480 chars against Threads' 500-char cap (>=20 chars headroom) and posts as a single post, no truncation and no threading. If X is ever re-enabled, verses over 280 chars post there as a reply-thread. To add verses, append objects with surah_num/surah_name/ayah_num/arabic/translation.",
+ "verses": [
+  {
+   "surah_num": 1,
+   "surah_name": "Al-Faatiha",
+   "ayah_num": 1,
+   "arabic": "﻿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+   "translation": "In the name of Allah, the Entirely Merciful, the Especially Merciful."
+  },
+  {
+   "surah_num": 2,
+   "surah_name": "Al-Baqara",
+   "ayah_num": 128,
+   "arabic": "رَبَّنَا وَٱجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَآ أُمَّةًۭ مُّسْلِمَةًۭ لَّكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَآ ۖ إِنَّكَ أَنتَ ٱلتَّوَّابُ ٱلرَّحِيمُ",
+   "translation": "Our Lord, and make us Muslims [in submission] to You and from our descendants a Muslim nation [in submission] to You. And show us our rites and accept our repentance. Indeed, You are the Accepting of repentance, the Merciful."
+  },
+  {
+   "surah_num": 2,
+   "surah_name": "Al-Baqara",
+   "ayah_num": 147,
+   "arabic": "ٱلْحَقُّ مِن رَّبِّكَ ۖ فَلَا تَكُونَنَّ مِنَ ٱلْمُمْتَرِينَ",
+   "translation": "The truth is from your Lord, so never be among the doubters."
+  },
+  {
+   "surah_num": 2,
+   "surah_name": "Al-Baqara",
+   "ayah_num": 153,
+   "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
+   "translation": "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient."
+  },
+  {
+   "surah_num": 2,
+   "surah_name": "Al-Baqara",
+   "ayah_num": 172,
+   "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُلُوا۟ مِن طَيِّبَٰتِ مَا رَزَقْنَٰكُمْ وَٱشْكُرُوا۟ لِلَّهِ إِن كُنتُمْ إِيَّاهُ تَعْبُدُونَ",
+   "translation": "O you who have believed, eat from the good things which We have provided for you and be grateful to Allah if it is [indeed] Him that you worship."
+  },
+  {
+   "surah_num": 2,
+   "surah_name": "Al-Baqara",
+   "ayah_num": 218,
+   "arabic": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَٱلَّذِينَ هَاجَرُوا۟ وَجَٰهَدُوا۟ فِى سَبِيلِ ٱللَّهِ أُو۟لَٰٓئِكَ يَرْجُونَ رَحْمَتَ ٱللَّهِ ۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ",
+   "translation": "Indeed, those who have believed and those who have emigrated and fought in the cause of Allah - those expect the mercy of Allah. And Allah is Forgiving and Merciful."
+  },
+  {
+   "surah_num": 2,
+   "surah_name": "Al-Baqara",
+   "ayah_num": 225,
+   "arabic": "لَّا يُؤَاخِذُكُمُ ٱللَّهُ بِٱللَّغْوِ فِىٓ أَيْمَٰنِكُمْ وَلَٰكِن يُؤَاخِذُكُم بِمَا كَسَبَتْ قُلُوبُكُمْ ۗ وَٱللَّهُ غَفُورٌ حَلِيمٌۭ",
+   "translation": "Allah does not impose blame upon you for what is unintentional in your oaths, but He imposes blame upon you for what your hearts have earned. And Allah is Forgiving and Forbearing."
+  },
+  {
+   "surah_num": 2,
+   "surah_name": "Al-Baqara",
+   "ayah_num": 238,
+   "arabic": "حَٰفِظُوا۟ عَلَى ٱلصَّلَوَٰتِ وَٱلصَّلَوٰةِ ٱلْوُسْطَىٰ وَقُومُوا۟ لِلَّهِ قَٰنِتِينَ",
+   "translation": "Maintain with care the [obligatory] prayers and [in particular] the middle prayer and stand before Allah, devoutly obedient."
+  },
+  {
+   "surah_num": 2,
+   "surah_name": "Al-Baqara",
+   "ayah_num": 263,
+   "arabic": "۞ قَوْلٌۭ مَّعْرُوفٌۭ وَمَغْفِرَةٌ خَيْرٌۭ مِّن صَدَقَةٍۢ يَتْبَعُهَآ أَذًۭى ۗ وَٱللَّهُ غَنِىٌّ حَلِيمٌۭ",
+   "translation": "Kind speech and forgiveness are better than charity followed by injury. And Allah is Free of need and Forbearing."
+  },
+  {
+   "surah_num": 3,
+   "surah_name": "Aal-i-Imraan",
+   "ayah_num": 2,
+   "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ",
+   "translation": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of existence."
+  },
+  {
+   "surah_num": 3,
+   "surah_name": "Aal-i-Imraan",
+   "ayah_num": 5,
+   "arabic": "إِنَّ ٱللَّهَ لَا يَخْفَىٰ عَلَيْهِ شَىْءٌۭ فِى ٱلْأَرْضِ وَلَا فِى ٱلسَّمَآءِ",
+   "translation": "Indeed, from Allah nothing is hidden in the earth nor in the heaven."
+  },
+  {
+   "surah_num": 3,
+   "surah_name": "Aal-i-Imraan",
+   "ayah_num": 18,
+   "arabic": "شَهِدَ ٱللَّهُ أَنَّهُۥ لَآ إِلَٰهَ إِلَّا هُوَ وَٱلْمَلَٰٓئِكَةُ وَأُو۟لُوا۟ ٱلْعِلْمِ قَآئِمًۢا بِٱلْقِسْطِ ۚ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+   "translation": "Allah witnesses that there is no deity except Him, and [so do] the angels and those of knowledge - [that He is] maintaining [creation] in justice. There is no deity except Him, the Exalted in Might, the Wise."
+  },
+  {
+   "surah_num": 3,
+   "surah_name": "Aal-i-Imraan",
+   "ayah_num": 62,
+   "arabic": "إِنَّ هَٰذَا لَهُوَ ٱلْقَصَصُ ٱلْحَقُّ ۚ وَمَا مِنْ إِلَٰهٍ إِلَّا ٱللَّهُ ۚ وَإِنَّ ٱللَّهَ لَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+   "translation": "Indeed, this is the true narration. And there is no deity except Allah. And indeed, Allah is the Exalted in Might, the Wise."
+  },
+  {
+   "surah_num": 3,
+   "surah_name": "Aal-i-Imraan",
+   "ayah_num": 67,
+   "arabic": "مَا كَانَ إِبْرَٰهِيمُ يَهُودِيًّۭا وَلَا نَصْرَانِيًّۭا وَلَٰكِن كَانَ حَنِيفًۭا مُّسْلِمًۭا وَمَا كَانَ مِنَ ٱلْمُشْرِكِينَ",
+   "translation": "Abraham was neither a Jew nor a Christian, but he was one inclining toward truth, a Muslim [submitting to Allah]. And he was not of the polytheists."
+  },
+  {
+   "surah_num": 3,
+   "surah_name": "Aal-i-Imraan",
+   "ayah_num": 114,
+   "arabic": "يُؤْمِنُونَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْءَاخِرِ وَيَأْمُرُونَ بِٱلْمَعْرُوفِ وَيَنْهَوْنَ عَنِ ٱلْمُنكَرِ وَيُسَٰرِعُونَ فِى ٱلْخَيْرَٰتِ وَأُو۟لَٰٓئِكَ مِنَ ٱلصَّٰلِحِينَ",
+   "translation": "They believe in Allah and the Last Day, and they enjoin what is right and forbid what is wrong and hasten to good deeds. And those are among the righteous."
+  },
+  {
+   "surah_num": 3,
+   "surah_name": "Aal-i-Imraan",
+   "ayah_num": 190,
+   "arabic": "إِنَّ فِى خَلْقِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَٱخْتِلَٰفِ ٱلَّيْلِ وَٱلنَّهَارِ لَءَايَٰتٍۢ لِّأُو۟لِى ٱلْأَلْبَٰبِ",
+   "translation": "Indeed, in the creation of the heavens and the earth and the alternation of the night and the day are signs for those of understanding."
+  },
+  {
+   "surah_num": 3,
+   "surah_name": "Aal-i-Imraan",
+   "ayah_num": 193,
+   "arabic": "رَّبَّنَآ إِنَّنَا سَمِعْنَا مُنَادِيًۭا يُنَادِى لِلْإِيمَٰنِ أَنْ ءَامِنُوا۟ بِرَبِّكُمْ فَـَٔامَنَّا ۚ رَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ",
+   "translation": "Our Lord, indeed we have heard a caller calling to faith, [saying], 'Believe in your Lord,' and we have believed. Our Lord, so forgive us our sins and remove from us our misdeeds and cause us to die with the righteous."
+  },
+  {
+   "surah_num": 4,
+   "surah_name": "An-Nisaa",
+   "ayah_num": 26,
+   "arabic": "يُرِيدُ ٱللَّهُ لِيُبَيِّنَ لَكُمْ وَيَهْدِيَكُمْ سُنَنَ ٱلَّذِينَ مِن قَبْلِكُمْ وَيَتُوبَ عَلَيْكُمْ ۗ وَٱللَّهُ عَلِيمٌ حَكِيمٌۭ",
+   "translation": "Allah wants to make clear to you [the lawful from the unlawful] and guide you to the [good] practices of those before you and to accept your repentance. And Allah is Knowing and Wise."
+  },
+  {
+   "surah_num": 4,
+   "surah_name": "An-Nisaa",
+   "ayah_num": 40,
+   "arabic": "إِنَّ ٱللَّهَ لَا يَظْلِمُ مِثْقَالَ ذَرَّةٍۢ ۖ وَإِن تَكُ حَسَنَةًۭ يُضَٰعِفْهَا وَيُؤْتِ مِن لَّدُنْهُ أَجْرًا عَظِيمًۭا",
+   "translation": "Indeed, Allah does not do injustice, [even] as much as an atom's weight; while if there is a good deed, He multiplies it and gives from Himself a great reward."
+  },
+  {
+   "surah_num": 4,
+   "surah_name": "An-Nisaa",
+   "ayah_num": 58,
+   "arabic": "۞ إِنَّ ٱللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا۟ ٱلْأَمَٰنَٰتِ إِلَىٰٓ أَهْلِهَا وَإِذَا حَكَمْتُم بَيْنَ ٱلنَّاسِ أَن تَحْكُمُوا۟ بِٱلْعَدْلِ ۚ إِنَّ ٱللَّهَ نِعِمَّا يَعِظُكُم بِهِۦٓ ۗ إِنَّ ٱللَّهَ كَانَ سَمِيعًۢا بَصِيرًۭا",
+   "translation": "Indeed, Allah commands you to render trusts to whom they are due and when you judge between people to judge with justice. Excellent is that which Allah instructs you. Indeed, Allah is ever Hearing and Seeing."
+  },
+  {
+   "surah_num": 4,
+   "surah_name": "An-Nisaa",
+   "ayah_num": 79,
+   "arabic": "مَّآ أَصَابَكَ مِنْ حَسَنَةٍۢ فَمِنَ ٱللَّهِ ۖ وَمَآ أَصَابَكَ مِن سَيِّئَةٍۢ فَمِن نَّفْسِكَ ۚ وَأَرْسَلْنَٰكَ لِلنَّاسِ رَسُولًۭا ۚ وَكَفَىٰ بِٱللَّهِ شَهِيدًۭا",
+   "translation": "What comes to you of good is from Allah, but what comes to you of evil, [O man], is from yourself. And We have sent you, [O Muhammad], to the people as a messenger, and sufficient is Allah as Witness."
+  },
+  {
+   "surah_num": 4,
+   "surah_name": "An-Nisaa",
+   "ayah_num": 96,
+   "arabic": "دَرَجَٰتٍۢ مِّنْهُ وَمَغْفِرَةًۭ وَرَحْمَةًۭ ۚ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًا",
+   "translation": "Degrees [of high position] from Him and forgiveness and mercy. And Allah is ever Forgiving and Merciful."
+  },
+  {
+   "surah_num": 4,
+   "surah_name": "An-Nisaa",
+   "ayah_num": 134,
+   "arabic": "مَّن كَانَ يُرِيدُ ثَوَابَ ٱلدُّنْيَا فَعِندَ ٱللَّهِ ثَوَابُ ٱلدُّنْيَا وَٱلْءَاخِرَةِ ۚ وَكَانَ ٱللَّهُ سَمِيعًۢا بَصِيرًۭا",
+   "translation": "Whoever desires the reward of this world - then with Allah is the reward of this world and the Hereafter. And ever is Allah Hearing and Seeing."
+  },
+  {
+   "surah_num": 4,
+   "surah_name": "An-Nisaa",
+   "ayah_num": 149,
+   "arabic": "إِن تُبْدُوا۟ خَيْرًا أَوْ تُخْفُوهُ أَوْ تَعْفُوا۟ عَن سُوٓءٍۢ فَإِنَّ ٱللَّهَ كَانَ عَفُوًّۭا قَدِيرًا",
+   "translation": "If [instead] you show [some] good or conceal it or pardon an offense - indeed, Allah is ever Pardoning and Competent."
+  },
+  {
+   "surah_num": 4,
+   "surah_name": "An-Nisaa",
+   "ayah_num": 174,
+   "arabic": "يَٰٓأَيُّهَا ٱلنَّاسُ قَدْ جَآءَكُم بُرْهَٰنٌۭ مِّن رَّبِّكُمْ وَأَنزَلْنَآ إِلَيْكُمْ نُورًۭا مُّبِينًۭا",
+   "translation": "O mankind, there has come to you a conclusive proof from your Lord, and We have sent down to you a clear light."
+  },
+  {
+   "surah_num": 5,
+   "surah_name": "Al-Maaida",
+   "ayah_num": 9,
+   "arabic": "وَعَدَ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ ۙ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌ عَظِيمٌۭ",
+   "translation": "Allah has promised those who believe and do righteous deeds [that] for them there is forgiveness and great reward."
+  },
+  {
+   "surah_num": 5,
+   "surah_name": "Al-Maaida",
+   "ayah_num": 16,
+   "arabic": "يَهْدِى بِهِ ٱللَّهُ مَنِ ٱتَّبَعَ رِضْوَٰنَهُۥ سُبُلَ ٱلسَّلَٰمِ وَيُخْرِجُهُم مِّنَ ٱلظُّلُمَٰتِ إِلَى ٱلنُّورِ بِإِذْنِهِۦ وَيَهْدِيهِمْ إِلَىٰ صِرَٰطٍۢ مُّسْتَقِيمٍۢ",
+   "translation": "By which Allah guides those who pursue His pleasure to the ways of peace and brings them out from darknesses into the light, by His permission, and guides them to a straight path."
+  },
+  {
+   "surah_num": 6,
+   "surah_name": "Al-An'aam",
+   "ayah_num": 95,
+   "arabic": "۞ إِنَّ ٱللَّهَ فَالِقُ ٱلْحَبِّ وَٱلنَّوَىٰ ۖ يُخْرِجُ ٱلْحَىَّ مِنَ ٱلْمَيِّتِ وَمُخْرِجُ ٱلْمَيِّتِ مِنَ ٱلْحَىِّ ۚ ذَٰلِكُمُ ٱللَّهُ ۖ فَأَنَّىٰ تُؤْفَكُونَ",
+   "translation": "Indeed, Allah is the cleaver of grain and date seeds. He brings the living out of the dead and brings the dead out of the living. That is Allah; so how are you deluded?"
+  },
+  {
+   "surah_num": 6,
+   "surah_name": "Al-An'aam",
+   "ayah_num": 117,
+   "arabic": "إِنَّ رَبَّكَ هُوَ أَعْلَمُ مَن يَضِلُّ عَن سَبِيلِهِۦ ۖ وَهُوَ أَعْلَمُ بِٱلْمُهْتَدِينَ",
+   "translation": "Indeed, your Lord is most knowing of who strays from His way, and He is most knowing of the [rightly] guided."
+  },
+  {
+   "surah_num": 7,
+   "surah_name": "Al-A'raaf",
+   "ayah_num": 196,
+   "arabic": "إِنَّ وَلِۦِّىَ ٱللَّهُ ٱلَّذِى نَزَّلَ ٱلْكِتَٰبَ ۖ وَهُوَ يَتَوَلَّى ٱلصَّٰلِحِينَ",
+   "translation": "Indeed, my protector is Allah, who has sent down the Book; and He is an ally to the righteous."
+  },
+  {
+   "surah_num": 9,
+   "surah_name": "At-Tawba",
+   "ayah_num": 21,
+   "arabic": "يُبَشِّرُهُمْ رَبُّهُم بِرَحْمَةٍۢ مِّنْهُ وَرِضْوَٰنٍۢ وَجَنَّٰتٍۢ لَّهُمْ فِيهَا نَعِيمٌۭ مُّقِيمٌ",
+   "translation": "Their Lord gives them good tidings of mercy from Him and approval and of gardens for them wherein is enduring pleasure."
+  },
+  {
+   "surah_num": 9,
+   "surah_name": "At-Tawba",
+   "ayah_num": 104,
+   "arabic": "أَلَمْ يَعْلَمُوٓا۟ أَنَّ ٱللَّهَ هُوَ يَقْبَلُ ٱلتَّوْبَةَ عَنْ عِبَادِهِۦ وَيَأْخُذُ ٱلصَّدَقَٰتِ وَأَنَّ ٱللَّهَ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ",
+   "translation": "Do they not know that it is Allah who accepts repentance from His servants and receives charities and that it is Allah who is the Accepting of repentance, the Merciful?"
+  },
+  {
+   "surah_num": 9,
+   "surah_name": "At-Tawba",
+   "ayah_num": 116,
+   "arabic": "إِنَّ ٱللَّهَ لَهُۥ مُلْكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۖ يُحْىِۦ وَيُمِيتُ ۚ وَمَا لَكُم مِّن دُونِ ٱللَّهِ مِن وَلِىٍّۢ وَلَا نَصِيرٍۢ",
+   "translation": "Indeed, to Allah belongs the dominion of the heavens and the earth; He gives life and causes death. And you have not besides Allah any protector or any helper."
+  },
+  {
+   "surah_num": 9,
+   "surah_name": "At-Tawba",
+   "ayah_num": 119,
+   "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَكُونُوا۟ مَعَ ٱلصَّٰدِقِينَ",
+   "translation": "O you who have believed, fear Allah and be with those who are true."
+  },
+  {
+   "surah_num": 10,
+   "surah_name": "Yunus",
+   "ayah_num": 44,
+   "arabic": "إِنَّ ٱللَّهَ لَا يَظْلِمُ ٱلنَّاسَ شَيْـًۭٔا وَلَٰكِنَّ ٱلنَّاسَ أَنفُسَهُمْ يَظْلِمُونَ",
+   "translation": "Indeed, Allah does not wrong the people at all, but it is the people who are wronging themselves."
+  },
+  {
+   "surah_num": 10,
+   "surah_name": "Yunus",
+   "ayah_num": 57,
+   "arabic": "يَٰٓأَيُّهَا ٱلنَّاسُ قَدْ جَآءَتْكُم مَّوْعِظَةٌۭ مِّن رَّبِّكُمْ وَشِفَآءٌۭ لِّمَا فِى ٱلصُّدُورِ وَهُدًۭى وَرَحْمَةٌۭ لِّلْمُؤْمِنِينَ",
+   "translation": "O mankind, there has to come to you instruction from your Lord and healing for what is in the breasts and guidance and mercy for the believers."
+  },
+  {
+   "surah_num": 14,
+   "surah_name": "Ibrahim",
+   "ayah_num": 36,
+   "arabic": "رَبِّ إِنَّهُنَّ أَضْلَلْنَ كَثِيرًۭا مِّنَ ٱلنَّاسِ ۖ فَمَن تَبِعَنِى فَإِنَّهُۥ مِنِّى ۖ وَمَنْ عَصَانِى فَإِنَّكَ غَفُورٌۭ رَّحِيمٌۭ",
+   "translation": "My Lord, indeed they have led astray many among the people. So whoever follows me - then he is of me; and whoever disobeys me - indeed, You are [yet] Forgiving and Merciful."
+  },
+  {
+   "surah_num": 14,
+   "surah_name": "Ibrahim",
+   "ayah_num": 39,
+   "arabic": "ٱلْحَمْدُ لِلَّهِ ٱلَّذِى وَهَبَ لِى عَلَى ٱلْكِبَرِ إِسْمَٰعِيلَ وَإِسْحَٰقَ ۚ إِنَّ رَبِّى لَسَمِيعُ ٱلدُّعَآءِ",
+   "translation": "Praise to Allah, who has granted to me in old age Ishmael and Isaac. Indeed, my Lord is the Hearer of supplication."
+  },
+  {
+   "surah_num": 14,
+   "surah_name": "Ibrahim",
+   "ayah_num": 40,
+   "arabic": "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ",
+   "translation": "My Lord, make me an establisher of prayer, and [many] from my descendants. Our Lord, and accept my supplication."
+  },
+  {
+   "surah_num": 15,
+   "surah_name": "Al-Hijr",
+   "ayah_num": 86,
+   "arabic": "إِنَّ رَبَّكَ هُوَ ٱلْخَلَّٰقُ ٱلْعَلِيمُ",
+   "translation": "Indeed, your Lord - He is the Knowing Creator."
+  },
+  {
+   "surah_num": 16,
+   "surah_name": "An-Nahl",
+   "ayah_num": 3,
+   "arabic": "خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ بِٱلْحَقِّ ۚ تَعَٰلَىٰ عَمَّا يُشْرِكُونَ",
+   "translation": "He created the heavens and earth in truth. High is He above what they associate with Him."
+  },
+  {
+   "surah_num": 16,
+   "surah_name": "An-Nahl",
+   "ayah_num": 48,
+   "arabic": "أَوَلَمْ يَرَوْا۟ إِلَىٰ مَا خَلَقَ ٱللَّهُ مِن شَىْءٍۢ يَتَفَيَّؤُا۟ ظِلَٰلُهُۥ عَنِ ٱلْيَمِينِ وَٱلشَّمَآئِلِ سُجَّدًۭا لِّلَّهِ وَهُمْ دَٰخِرُونَ",
+   "translation": "Have they not considered what things Allah has created? Their shadows incline to the right and to the left, prostrating to Allah, while they are humble."
+  },
+  {
+   "surah_num": 16,
+   "surah_name": "An-Nahl",
+   "ayah_num": 50,
+   "arabic": "يَخَافُونَ رَبَّهُم مِّن فَوْقِهِمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ ۩",
+   "translation": "They fear their Lord above them, and they do what they are commanded."
+  },
+  {
+   "surah_num": 16,
+   "surah_name": "An-Nahl",
+   "ayah_num": 99,
+   "arabic": "إِنَّهُۥ لَيْسَ لَهُۥ سُلْطَٰنٌ عَلَى ٱلَّذِينَ ءَامَنُوا۟ وَعَلَىٰ رَبِّهِمْ يَتَوَكَّلُونَ",
+   "translation": "Indeed, there is for him no authority over those who have believed and rely upon their Lord."
+  },
+  {
+   "surah_num": 16,
+   "surah_name": "An-Nahl",
+   "ayah_num": 120,
+   "arabic": "إِنَّ إِبْرَٰهِيمَ كَانَ أُمَّةًۭ قَانِتًۭا لِّلَّهِ حَنِيفًۭا وَلَمْ يَكُ مِنَ ٱلْمُشْرِكِينَ",
+   "translation": "Indeed, Abraham was a [comprehensive] leader, devoutly obedient to Allah, inclining toward truth, and he was not of those who associate others with Allah."
+  },
+  {
+   "surah_num": 16,
+   "surah_name": "An-Nahl",
+   "ayah_num": 125,
+   "arabic": "ٱدْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِٱلْحِكْمَةِ وَٱلْمَوْعِظَةِ ٱلْحَسَنَةِ ۖ وَجَٰدِلْهُم بِٱلَّتِى هِىَ أَحْسَنُ ۚ إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَن ضَلَّ عَن سَبِيلِهِۦ ۖ وَهُوَ أَعْلَمُ بِٱلْمُهْتَدِينَ",
+   "translation": "Invite to the way of your Lord with wisdom and good instruction, and argue with them in a way that is best. Indeed, your Lord is most knowing of who has strayed from His way, and He is most knowing of who is [rightly] guided."
+  },
+  {
+   "surah_num": 16,
+   "surah_name": "An-Nahl",
+   "ayah_num": 128,
+   "arabic": "إِنَّ ٱللَّهَ مَعَ ٱلَّذِينَ ٱتَّقَوا۟ وَّٱلَّذِينَ هُم مُّحْسِنُونَ",
+   "translation": "Indeed, Allah is with those who fear Him and those who are doers of good."
+  },
+  {
+   "surah_num": 17,
+   "surah_name": "Al-Israa",
+   "ayah_num": 21,
+   "arabic": "ٱنظُرْ كَيْفَ فَضَّلْنَا بَعْضَهُمْ عَلَىٰ بَعْضٍۢ ۚ وَلَلْءَاخِرَةُ أَكْبَرُ دَرَجَٰتٍۢ وَأَكْبَرُ تَفْضِيلًۭا",
+   "translation": "Look how We have favored [in provision] some of them over others. But the Hereafter is greater in degrees [of difference] and greater in distinction."
+  },
+  {
+   "surah_num": 17,
+   "surah_name": "Al-Israa",
+   "ayah_num": 25,
+   "arabic": "رَّبُّكُمْ أَعْلَمُ بِمَا فِى نُفُوسِكُمْ ۚ إِن تَكُونُوا۟ صَٰلِحِينَ فَإِنَّهُۥ كَانَ لِلْأَوَّٰبِينَ غَفُورًۭا",
+   "translation": "Your Lord is most knowing of what is within yourselves. If you should be righteous [in intention] - then indeed He is ever, to the often returning [to Him], Forgiving."
+  },
+  {
+   "surah_num": 17,
+   "surah_name": "Al-Israa",
+   "ayah_num": 66,
+   "arabic": "رَّبُّكُمُ ٱلَّذِى يُزْجِى لَكُمُ ٱلْفُلْكَ فِى ٱلْبَحْرِ لِتَبْتَغُوا۟ مِن فَضْلِهِۦٓ ۚ إِنَّهُۥ كَانَ بِكُمْ رَحِيمًۭا",
+   "translation": "It is your Lord who drives the ship for you through the sea that you may seek of His bounty. Indeed, He is ever, to you, Merciful."
+  },
+  {
+   "surah_num": 17,
+   "surah_name": "Al-Israa",
+   "ayah_num": 78,
+   "arabic": "أَقِمِ ٱلصَّلَوٰةَ لِدُلُوكِ ٱلشَّمْسِ إِلَىٰ غَسَقِ ٱلَّيْلِ وَقُرْءَانَ ٱلْفَجْرِ ۖ إِنَّ قُرْءَانَ ٱلْفَجْرِ كَانَ مَشْهُودًۭا",
+   "translation": "Establish prayer at the decline of the sun [from its meridian] until the darkness of the night and [also] the Qur'an of dawn. Indeed, the recitation of dawn is ever witnessed."
+  },
+  {
+   "surah_num": 18,
+   "surah_name": "Al-Kahf",
+   "ayah_num": 13,
+   "arabic": "نَّحْنُ نَقُصُّ عَلَيْكَ نَبَأَهُم بِٱلْحَقِّ ۚ إِنَّهُمْ فِتْيَةٌ ءَامَنُوا۟ بِرَبِّهِمْ وَزِدْنَٰهُمْ هُدًۭى",
+   "translation": "It is We who relate to you, [O Muhammad], their story in truth. Indeed, they were youths who believed in their Lord, and We increased them in guidance."
+  },
+  {
+   "surah_num": 18,
+   "surah_name": "Al-Kahf",
+   "ayah_num": 46,
+   "arabic": "ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَٱلْبَٰقِيَٰتُ ٱلصَّٰلِحَٰتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًۭا وَخَيْرٌ أَمَلًۭا",
+   "translation": "Wealth and children are [but] adornment of the worldly life. But the enduring good deeds are better to your Lord for reward and better for [one's] hope."
+  },
+  {
+   "surah_num": 19,
+   "surah_name": "Maryam",
+   "ayah_num": 67,
+   "arabic": "أَوَلَا يَذْكُرُ ٱلْإِنسَٰنُ أَنَّا خَلَقْنَٰهُ مِن قَبْلُ وَلَمْ يَكُ شَيْـًۭٔا",
+   "translation": "Does man not remember that We created him before, while he was nothing?"
+  },
+  {
+   "surah_num": 20,
+   "surah_name": "Taa-Haa",
+   "ayah_num": 5,
+   "arabic": "ٱلرَّحْمَٰنُ عَلَى ٱلْعَرْشِ ٱسْتَوَىٰ",
+   "translation": "The Most Merciful [who is] above the Throne established."
+  },
+  {
+   "surah_num": 20,
+   "surah_name": "Taa-Haa",
+   "ayah_num": 8,
+   "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۖ لَهُ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ",
+   "translation": "Allah - there is no deity except Him. To Him belong the best names."
+  },
+  {
+   "surah_num": 20,
+   "surah_name": "Taa-Haa",
+   "ayah_num": 14,
+   "arabic": "إِنَّنِىٓ أَنَا ٱللَّهُ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱعْبُدْنِى وَأَقِمِ ٱلصَّلَوٰةَ لِذِكْرِىٓ",
+   "translation": "Indeed, I am Allah. There is no deity except Me, so worship Me and establish prayer for My remembrance."
+  },
+  {
+   "surah_num": 20,
+   "surah_name": "Taa-Haa",
+   "ayah_num": 42,
+   "arabic": "ٱذْهَبْ أَنتَ وَأَخُوكَ بِـَٔايَٰتِى وَلَا تَنِيَا فِى ذِكْرِى",
+   "translation": "Go, you and your brother, with My signs and do not slacken in My remembrance."
+  },
+  {
+   "surah_num": 20,
+   "surah_name": "Taa-Haa",
+   "ayah_num": 76,
+   "arabic": "جَنَّٰتُ عَدْنٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا ۚ وَذَٰلِكَ جَزَآءُ مَن تَزَكَّىٰ",
+   "translation": "Gardens of perpetual residence beneath which rivers flow, wherein they abide eternally. And that is the reward of one who purifies himself."
+  },
+  {
+   "surah_num": 21,
+   "surah_name": "Al-Anbiyaa",
+   "ayah_num": 101,
+   "arabic": "إِنَّ ٱلَّذِينَ سَبَقَتْ لَهُم مِّنَّا ٱلْحُسْنَىٰٓ أُو۟لَٰٓئِكَ عَنْهَا مُبْعَدُونَ",
+   "translation": "Indeed, those for whom the best [reward] has preceded from Us - they are from it far removed."
+  },
+  {
+   "surah_num": 22,
+   "surah_name": "Al-Hajj",
+   "ayah_num": 64,
+   "arabic": "لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ وَإِنَّ ٱللَّهَ لَهُوَ ٱلْغَنِىُّ ٱلْحَمِيدُ",
+   "translation": "To Him belongs what is in the heavens and what is on the earth. And indeed, Allah is the Free of need, the Praiseworthy."
+  },
+  {
+   "surah_num": 22,
+   "surah_name": "Al-Hajj",
+   "ayah_num": 75,
+   "arabic": "ٱللَّهُ يَصْطَفِى مِنَ ٱلْمَلَٰٓئِكَةِ رُسُلًۭا وَمِنَ ٱلنَّاسِ ۚ إِنَّ ٱللَّهَ سَمِيعٌۢ بَصِيرٌۭ",
+   "translation": "Allah chooses from the angels messengers and from the people. Indeed, Allah is Hearing and Seeing."
+  },
+  {
+   "surah_num": 24,
+   "surah_name": "An-Noor",
+   "ayah_num": 30,
+   "arabic": "قُل لِّلْمُؤْمِنِينَ يَغُضُّوا۟ مِنْ أَبْصَٰرِهِمْ وَيَحْفَظُوا۟ فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ۗ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا يَصْنَعُونَ",
+   "translation": "Tell the believing men to reduce [some] of their vision and guard their private parts. That is purer for them. Indeed, Allah is Acquainted with what they do."
+  },
+  {
+   "surah_num": 25,
+   "surah_name": "Al-Furqaan",
+   "ayah_num": 59,
+   "arabic": "ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ وَمَا بَيْنَهُمَا فِى سِتَّةِ أَيَّامٍۢ ثُمَّ ٱسْتَوَىٰ عَلَى ٱلْعَرْشِ ۚ ٱلرَّحْمَٰنُ فَسْـَٔلْ بِهِۦ خَبِيرًۭا",
+   "translation": "He who created the heavens and the earth and what is between them in six days and then established Himself above the Throne - the Most Merciful, so ask about Him one well informed."
+  },
+  {
+   "surah_num": 27,
+   "surah_name": "An-Naml",
+   "ayah_num": 62,
+   "arabic": "أَمَّن يُجِيبُ ٱلْمُضْطَرَّ إِذَا دَعَاهُ وَيَكْشِفُ ٱلسُّوٓءَ وَيَجْعَلُكُمْ خُلَفَآءَ ٱلْأَرْضِ ۗ أَءِلَٰهٌۭ مَّعَ ٱللَّهِ ۚ قَلِيلًۭا مَّا تَذَكَّرُونَ",
+   "translation": "Is He [not best] who responds to the desperate one when he calls upon Him and removes evil and makes you inheritors of the earth? Is there a deity with Allah? Little do you remember."
+  },
+  {
+   "surah_num": 29,
+   "surah_name": "Al-Ankaboot",
+   "ayah_num": 5,
+   "arabic": "مَن كَانَ يَرْجُوا۟ لِقَآءَ ٱللَّهِ فَإِنَّ أَجَلَ ٱللَّهِ لَءَاتٍۢ ۚ وَهُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
+   "translation": "Whoever should hope for the meeting with Allah - indeed, the term decreed by Allah is coming. And He is the Hearing, the Knowing."
+  },
+  {
+   "surah_num": 29,
+   "surah_name": "Al-Ankaboot",
+   "ayah_num": 44,
+   "arabic": "خَلَقَ ٱللَّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ بِٱلْحَقِّ ۚ إِنَّ فِى ذَٰلِكَ لَءَايَةًۭ لِّلْمُؤْمِنِينَ",
+   "translation": "Allah created the heavens and the earth in truth. Indeed in that is a sign for the believers."
+  },
+  {
+   "surah_num": 29,
+   "surah_name": "Al-Ankaboot",
+   "ayah_num": 45,
+   "arabic": "ٱتْلُ مَآ أُوحِىَ إِلَيْكَ مِنَ ٱلْكِتَٰبِ وَأَقِمِ ٱلصَّلَوٰةَ ۖ إِنَّ ٱلصَّلَوٰةَ تَنْهَىٰ عَنِ ٱلْفَحْشَآءِ وَٱلْمُنكَرِ ۗ وَلَذِكْرُ ٱللَّهِ أَكْبَرُ ۗ وَٱللَّهُ يَعْلَمُ مَا تَصْنَعُونَ",
+   "translation": "Recite, [O Muhammad], what has been revealed to you of the Book and establish prayer. Indeed, prayer prohibits immorality and wrongdoing, and the remembrance of Allah is greater. And Allah knows that which you do."
+  },
+  {
+   "surah_num": 31,
+   "surah_name": "Luqman",
+   "ayah_num": 8,
+   "arabic": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُمْ جَنَّٰتُ ٱلنَّعِيمِ",
+   "translation": "Indeed, those who believe and do righteous deeds - for them are the Gardens of Pleasure."
+  },
+  {
+   "surah_num": 31,
+   "surah_name": "Luqman",
+   "ayah_num": 9,
+   "arabic": "خَٰلِدِينَ فِيهَا ۖ وَعْدَ ٱللَّهِ حَقًّۭا ۚ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+   "translation": "Wherein they abide eternally; [it is] the promise of Allah [which is] truth. And He is the Exalted in Might, the Wise."
+  },
+  {
+   "surah_num": 31,
+   "surah_name": "Luqman",
+   "ayah_num": 17,
+   "arabic": "يَٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ ۖ إِنَّ ذَٰلِكَ مِنْ عَزْمِ ٱلْأُمُورِ",
+   "translation": "O my son, establish prayer, enjoin what is right, forbid what is wrong, and be patient over what befalls you. Indeed, [all] that is of the matters [requiring] determination."
+  },
+  {
+   "surah_num": 33,
+   "surah_name": "Al-Ahzaab",
+   "ayah_num": 43,
+   "arabic": "هُوَ ٱلَّذِى يُصَلِّى عَلَيْكُمْ وَمَلَٰٓئِكَتُهُۥ لِيُخْرِجَكُم مِّنَ ٱلظُّلُمَٰتِ إِلَى ٱلنُّورِ ۚ وَكَانَ بِٱلْمُؤْمِنِينَ رَحِيمًۭا",
+   "translation": "It is He who confers blessing upon you, and His angels [ask Him to do so] that He may bring you out from darknesses into the light. And ever is He, to the believers, Merciful."
+  },
+  {
+   "surah_num": 33,
+   "surah_name": "Al-Ahzaab",
+   "ayah_num": 54,
+   "arabic": "إِن تُبْدُوا۟ شَيْـًٔا أَوْ تُخْفُوهُ فَإِنَّ ٱللَّهَ كَانَ بِكُلِّ شَىْءٍ عَلِيمًۭا",
+   "translation": "Whether you reveal a thing or conceal it, indeed Allah is ever, of all things, Knowing."
+  },
+  {
+   "surah_num": 33,
+   "surah_name": "Al-Ahzaab",
+   "ayah_num": 56,
+   "arabic": "إِنَّ ٱللَّهَ وَمَلَٰٓئِكَتَهُۥ يُصَلُّونَ عَلَى ٱلنَّبِىِّ ۚ يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ صَلُّوا۟ عَلَيْهِ وَسَلِّمُوا۟ تَسْلِيمًا",
+   "translation": "Indeed, Allah confers blessing upon the Prophet, and His angels [ask Him to do so]. O you who have believed, ask [Allah to confer] blessing upon him and ask [Allah to grant him] peace."
+  },
+  {
+   "surah_num": 33,
+   "surah_name": "Al-Ahzaab",
+   "ayah_num": 70,
+   "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَقُولُوا۟ قَوْلًۭا سَدِيدًۭا",
+   "translation": "O you who have believed, fear Allah and speak words of appropriate justice."
+  },
+  {
+   "surah_num": 34,
+   "surah_name": "Saba",
+   "ayah_num": 2,
+   "arabic": "يَعْلَمُ مَا يَلِجُ فِى ٱلْأَرْضِ وَمَا يَخْرُجُ مِنْهَا وَمَا يَنزِلُ مِنَ ٱلسَّمَآءِ وَمَا يَعْرُجُ فِيهَا ۚ وَهُوَ ٱلرَّحِيمُ ٱلْغَفُورُ",
+   "translation": "He knows what penetrates into the earth and what emerges from it and what descends from the heaven and what ascends therein. And He is the Merciful, the Forgiving."
+  },
+  {
+   "surah_num": 35,
+   "surah_name": "Faatir",
+   "ayah_num": 3,
+   "arabic": "يَٰٓأَيُّهَا ٱلنَّاسُ ٱذْكُرُوا۟ نِعْمَتَ ٱللَّهِ عَلَيْكُمْ ۚ هَلْ مِنْ خَٰلِقٍ غَيْرُ ٱللَّهِ يَرْزُقُكُم مِّنَ ٱلسَّمَآءِ وَٱلْأَرْضِ ۚ لَآ إِلَٰهَ إِلَّا هُوَ ۖ فَأَنَّىٰ تُؤْفَكُونَ",
+   "translation": "O mankind, remember the favor of Allah upon you. Is there any creator other than Allah who provides for you from the heaven and earth? There is no deity except Him, so how are you deluded?"
+  },
+  {
+   "surah_num": 35,
+   "surah_name": "Faatir",
+   "ayah_num": 15,
+   "arabic": "۞ يَٰٓأَيُّهَا ٱلنَّاسُ أَنتُمُ ٱلْفُقَرَآءُ إِلَى ٱللَّهِ ۖ وَٱللَّهُ هُوَ ٱلْغَنِىُّ ٱلْحَمِيدُ",
+   "translation": "O mankind, you are those in need of Allah, while Allah is the Free of need, the Praiseworthy."
+  },
+  {
+   "surah_num": 35,
+   "surah_name": "Faatir",
+   "ayah_num": 38,
+   "arabic": "إِنَّ ٱللَّهَ عَٰلِمُ غَيْبِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ إِنَّهُۥ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ",
+   "translation": "Indeed, Allah is Knower of the unseen [aspects] of the heavens and earth. Indeed, He is Knowing of that within the breasts."
+  },
+  {
+   "surah_num": 35,
+   "surah_name": "Faatir",
+   "ayah_num": 41,
+   "arabic": "۞ إِنَّ ٱللَّهَ يُمْسِكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ أَن تَزُولَا ۚ وَلَئِن زَالَتَآ إِنْ أَمْسَكَهُمَا مِنْ أَحَدٍۢ مِّنۢ بَعْدِهِۦٓ ۚ إِنَّهُۥ كَانَ حَلِيمًا غَفُورًۭا",
+   "translation": "Indeed, Allah holds the heavens and the earth, lest they cease. And if they should cease, no one could hold them [in place] after Him. Indeed, He is Forbearing and Forgiving."
+  },
+  {
+   "surah_num": 36,
+   "surah_name": "Yaseen",
+   "ayah_num": 81,
+   "arabic": "أَوَلَيْسَ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ بِقَٰدِرٍ عَلَىٰٓ أَن يَخْلُقَ مِثْلَهُم ۚ بَلَىٰ وَهُوَ ٱلْخَلَّٰقُ ٱلْعَلِيمُ",
+   "translation": "Is not He who created the heavens and the earth Able to create the likes of them? Yes, [it is so]; and He is the Knowing Creator."
+  },
+  {
+   "surah_num": 37,
+   "surah_name": "As-Saaffaat",
+   "ayah_num": 5,
+   "arabic": "رَّبُّ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا وَرَبُّ ٱلْمَشَٰرِقِ",
+   "translation": "Lord of the heavens and the earth and that between them and Lord of the sunrises."
+  },
+  {
+   "surah_num": 37,
+   "surah_name": "As-Saaffaat",
+   "ayah_num": 80,
+   "arabic": "إِنَّا كَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ",
+   "translation": "Indeed, We thus reward the doers of good."
+  },
+  {
+   "surah_num": 38,
+   "surah_name": "Saad",
+   "ayah_num": 46,
+   "arabic": "إِنَّآ أَخْلَصْنَٰهُم بِخَالِصَةٍۢ ذِكْرَى ٱلدَّارِ",
+   "translation": "Indeed, We chose them for an exclusive quality: remembrance of the home [of the Hereafter]."
+  },
+  {
+   "surah_num": 38,
+   "surah_name": "Saad",
+   "ayah_num": 54,
+   "arabic": "إِنَّ هَٰذَا لَرِزْقُنَا مَا لَهُۥ مِن نَّفَادٍ",
+   "translation": "Indeed, this is Our provision; for it there is no depletion."
+  },
+  {
+   "surah_num": 39,
+   "surah_name": "Az-Zumar",
+   "ayah_num": 18,
+   "arabic": "ٱلَّذِينَ يَسْتَمِعُونَ ٱلْقَوْلَ فَيَتَّبِعُونَ أَحْسَنَهُۥٓ ۚ أُو۟لَٰٓئِكَ ٱلَّذِينَ هَدَىٰهُمُ ٱللَّهُ ۖ وَأُو۟لَٰٓئِكَ هُمْ أُو۟لُوا۟ ٱلْأَلْبَٰبِ",
+   "translation": "Who listen to speech and follow the best of it. Those are the ones Allah has guided, and those are people of understanding."
+  },
+  {
+   "surah_num": 39,
+   "surah_name": "Az-Zumar",
+   "ayah_num": 41,
+   "arabic": "إِنَّآ أَنزَلْنَا عَلَيْكَ ٱلْكِتَٰبَ لِلنَّاسِ بِٱلْحَقِّ ۖ فَمَنِ ٱهْتَدَىٰ فَلِنَفْسِهِۦ ۖ وَمَن ضَلَّ فَإِنَّمَا يَضِلُّ عَلَيْهَا ۖ وَمَآ أَنتَ عَلَيْهِم بِوَكِيلٍ",
+   "translation": "Indeed, We sent down to you the Book for the people in truth. So whoever is guided - it is for [the benefit of] his soul; and whoever goes astray only goes astray to its detriment. And you are not a manager over them."
+  },
+  {
+   "surah_num": 39,
+   "surah_name": "Az-Zumar",
+   "ayah_num": 62,
+   "arabic": "ٱللَّهُ خَٰلِقُ كُلِّ شَىْءٍۢ ۖ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ وَكِيلٌۭ",
+   "translation": "Allah is the Creator of all things, and He is, over all things, Disposer of affairs."
+  },
+  {
+   "surah_num": 40,
+   "surah_name": "Ghafir",
+   "ayah_num": 8,
+   "arabic": "رَبَّنَا وَأَدْخِلْهُمْ جَنَّٰتِ عَدْنٍ ٱلَّتِى وَعَدتَّهُمْ وَمَن صَلَحَ مِنْ ءَابَآئِهِمْ وَأَزْوَٰجِهِمْ وَذُرِّيَّٰتِهِمْ ۚ إِنَّكَ أَنتَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+   "translation": "Our Lord, and admit them to gardens of perpetual residence which You have promised them and whoever was righteous among their fathers, their spouses and their offspring. Indeed, it is You who is the Exalted in Might, the Wise."
+  },
+  {
+   "surah_num": 40,
+   "surah_name": "Ghafir",
+   "ayah_num": 61,
+   "arabic": "ٱللَّهُ ٱلَّذِى جَعَلَ لَكُمُ ٱلَّيْلَ لِتَسْكُنُوا۟ فِيهِ وَٱلنَّهَارَ مُبْصِرًا ۚ إِنَّ ٱللَّهَ لَذُو فَضْلٍ عَلَى ٱلنَّاسِ وَلَٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَشْكُرُونَ",
+   "translation": "It is Allah who made for you the night that you may rest therein and the day giving sight. Indeed, Allah is full of bounty to the people, but most of the people are not grateful."
+  },
+  {
+   "surah_num": 40,
+   "surah_name": "Ghafir",
+   "ayah_num": 64,
+   "arabic": "ٱللَّهُ ٱلَّذِى جَعَلَ لَكُمُ ٱلْأَرْضَ قَرَارًۭا وَٱلسَّمَآءَ بِنَآءًۭ وَصَوَّرَكُمْ فَأَحْسَنَ صُوَرَكُمْ وَرَزَقَكُم مِّنَ ٱلطَّيِّبَٰتِ ۚ ذَٰلِكُمُ ٱللَّهُ رَبُّكُمْ ۖ فَتَبَارَكَ ٱللَّهُ رَبُّ ٱلْعَٰلَمِينَ",
+   "translation": "It is Allah who made for you the earth a place of settlement and the sky a ceiling and formed you and perfected your forms and provided you with good things. That is Allah, your Lord; then blessed is Allah, Lord of the worlds."
+  },
+  {
+   "surah_num": 40,
+   "surah_name": "Ghafir",
+   "ayah_num": 65,
+   "arabic": "هُوَ ٱلْحَىُّ لَآ إِلَٰهَ إِلَّا هُوَ فَٱدْعُوهُ مُخْلِصِينَ لَهُ ٱلدِّينَ ۗ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+   "translation": "He is the Ever-Living; there is no deity except Him, so call upon Him, [being] sincere to Him in religion. [All] praise is [due] to Allah, Lord of the worlds."
+  },
+  {
+   "surah_num": 41,
+   "surah_name": "Fussilat",
+   "ayah_num": 8,
+   "arabic": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۢ",
+   "translation": "Indeed, those who believe and do righteous deeds - for them is a reward uninterrupted."
+  },
+  {
+   "surah_num": 41,
+   "surah_name": "Fussilat",
+   "ayah_num": 42,
+   "arabic": "لَّا يَأْتِيهِ ٱلْبَٰطِلُ مِنۢ بَيْنِ يَدَيْهِ وَلَا مِنْ خَلْفِهِۦ ۖ تَنزِيلٌۭ مِّنْ حَكِيمٍ حَمِيدٍۢ",
+   "translation": "Falsehood cannot approach it from before it or from behind it; [it is] a revelation from a [Lord who is] Wise and Praiseworthy."
+  },
+  {
+   "surah_num": 41,
+   "surah_name": "Fussilat",
+   "ayah_num": 46,
+   "arabic": "مَّنْ عَمِلَ صَٰلِحًۭا فَلِنَفْسِهِۦ ۖ وَمَنْ أَسَآءَ فَعَلَيْهَا ۗ وَمَا رَبُّكَ بِظَلَّٰمٍۢ لِّلْعَبِيدِ",
+   "translation": "Whoever does righteousness - it is for his [own] soul; and whoever does evil [does so] against it. And your Lord is not ever unjust to [His] servants."
+  },
+  {
+   "surah_num": 42,
+   "surah_name": "Ash-Shura",
+   "ayah_num": 5,
+   "arabic": "تَكَادُ ٱلسَّمَٰوَٰتُ يَتَفَطَّرْنَ مِن فَوْقِهِنَّ ۚ وَٱلْمَلَٰٓئِكَةُ يُسَبِّحُونَ بِحَمْدِ رَبِّهِمْ وَيَسْتَغْفِرُونَ لِمَن فِى ٱلْأَرْضِ ۗ أَلَآ إِنَّ ٱللَّهَ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ",
+   "translation": "The heavens almost break from above them, and the angels exalt [Allah] with praise of their Lord and ask forgiveness for those on earth. Unquestionably, it is Allah who is the Forgiving, the Merciful."
+  },
+  {
+   "surah_num": 43,
+   "surah_name": "Az-Zukhruf",
+   "ayah_num": 82,
+   "arabic": "سُبْحَٰنَ رَبِّ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ رَبِّ ٱلْعَرْشِ عَمَّا يَصِفُونَ",
+   "translation": "Exalted is the Lord of the heavens and the earth, Lord of the Throne, above what they describe."
+  },
+  {
+   "surah_num": 44,
+   "surah_name": "Ad-Dukhaan",
+   "ayah_num": 7,
+   "arabic": "رَبِّ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَآ ۖ إِن كُنتُم مُّوقِنِينَ",
+   "translation": "Lord of the heavens and the earth and that between them, if you would be certain."
+  },
+  {
+   "surah_num": 49,
+   "surah_name": "Al-Hujuraat",
+   "ayah_num": 1,
+   "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُقَدِّمُوا۟ بَيْنَ يَدَىِ ٱللَّهِ وَرَسُولِهِۦ ۖ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ سَمِيعٌ عَلِيمٌۭ",
+   "translation": "O you who have believed, do not put [yourselves] before Allah and His Messenger but fear Allah. Indeed, Allah is Hearing and Knowing."
+  },
+  {
+   "surah_num": 49,
+   "surah_name": "Al-Hujuraat",
+   "ayah_num": 10,
+   "arabic": "إِنَّمَا ٱلْمُؤْمِنُونَ إِخْوَةٌۭ فَأَصْلِحُوا۟ بَيْنَ أَخَوَيْكُمْ ۚ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُرْحَمُونَ",
+   "translation": "The believers are but brothers, so make settlement between your brothers. And fear Allah that you may receive mercy."
+  },
+  {
+   "surah_num": 49,
+   "surah_name": "Al-Hujuraat",
+   "ayah_num": 13,
+   "arabic": "يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقْنَٰكُم مِّن ذَكَرٍۢ وَأُنثَىٰ وَجَعَلْنَٰكُمْ شُعُوبًۭا وَقَبَآئِلَ لِتَعَارَفُوٓا۟ ۚ إِنَّ أَكْرَمَكُمْ عِندَ ٱللَّهِ أَتْقَىٰكُمْ ۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٌۭ",
+   "translation": "O mankind, indeed We have created you from male and female and made you peoples and tribes that you may know one another. Indeed, the most noble of you in the sight of Allah is the most righteous of you. Indeed, Allah is Knowing and Acquainted."
+  },
+  {
+   "surah_num": 49,
+   "surah_name": "Al-Hujuraat",
+   "ayah_num": 18,
+   "arabic": "إِنَّ ٱللَّهَ يَعْلَمُ غَيْبَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ وَٱللَّهُ بَصِيرٌۢ بِمَا تَعْمَلُونَ",
+   "translation": "Indeed, Allah knows the unseen [aspects] of the heavens and the earth. And Allah is Seeing of what you do."
+  },
+  {
+   "surah_num": 50,
+   "surah_name": "Qaaf",
+   "ayah_num": 33,
+   "arabic": "مَّنْ خَشِىَ ٱلرَّحْمَٰنَ بِٱلْغَيْبِ وَجَآءَ بِقَلْبٍۢ مُّنِيبٍ",
+   "translation": "Who feared the Most Merciful unseen and came with a heart returning [in repentance]."
+  },
+  {
+   "surah_num": 51,
+   "surah_name": "Adh-Dhaariyat",
+   "ayah_num": 58,
+   "arabic": "إِنَّ ٱللَّهَ هُوَ ٱلرَّزَّاقُ ذُو ٱلْقُوَّةِ ٱلْمَتِينُ",
+   "translation": "Indeed, it is Allah who is the [continual] Provider, the firm possessor of strength."
+  },
+  {
+   "surah_num": 54,
+   "surah_name": "Al-Qamar",
+   "ayah_num": 55,
+   "arabic": "فِى مَقْعَدِ صِدْقٍ عِندَ مَلِيكٍۢ مُّقْتَدِرٍۭ",
+   "translation": "In a seat of honor near a Sovereign, Perfect in Ability."
+  },
+  {
+   "surah_num": 55,
+   "surah_name": "Ar-Rahmaan",
+   "ayah_num": 60,
+   "arabic": "هَلْ جَزَآءُ ٱلْإِحْسَٰنِ إِلَّا ٱلْإِحْسَٰنُ",
+   "translation": "Is the reward for good [anything] but good?"
+  },
+  {
+   "surah_num": 55,
+   "surah_name": "Ar-Rahmaan",
+   "ayah_num": 78,
+   "arabic": "تَبَٰرَكَ ٱسْمُ رَبِّكَ ذِى ٱلْجَلَٰلِ وَٱلْإِكْرَامِ",
+   "translation": "Blessed is the name of your Lord, Owner of Majesty and Honor."
+  },
+  {
+   "surah_num": 57,
+   "surah_name": "Al-Hadid",
+   "ayah_num": 5,
+   "arabic": "لَّهُۥ مُلْكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ وَإِلَى ٱللَّهِ تُرْجَعُ ٱلْأُمُورُ",
+   "translation": "His is the dominion of the heavens and earth. And to Allah are returned [all] matters."
+  },
+  {
+   "surah_num": 57,
+   "surah_name": "Al-Hadid",
+   "ayah_num": 9,
+   "arabic": "هُوَ ٱلَّذِى يُنَزِّلُ عَلَىٰ عَبْدِهِۦٓ ءَايَٰتٍۭ بَيِّنَٰتٍۢ لِّيُخْرِجَكُم مِّنَ ٱلظُّلُمَٰتِ إِلَى ٱلنُّورِ ۚ وَإِنَّ ٱللَّهَ بِكُمْ لَرَءُوفٌۭ رَّحِيمٌۭ",
+   "translation": "It is He who sends down upon His Servant [Muhammad] verses of clear evidence that He may bring you out from darknesses into the light. And indeed, Allah is to you Kind and Merciful."
+  },
+  {
+   "surah_num": 59,
+   "surah_name": "Al-Hashr",
+   "ayah_num": 18,
+   "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَلْتَنظُرْ نَفْسٌۭ مَّا قَدَّمَتْ لِغَدٍۢ ۖ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
+   "translation": "O you who have believed, fear Allah. And let every soul look to what it has put forth for tomorrow - and fear Allah. Indeed, Allah is Acquainted with what you do."
+  },
+  {
+   "surah_num": 59,
+   "surah_name": "Al-Hashr",
+   "ayah_num": 22,
+   "arabic": "هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَٰهَ إِلَّا هُوَ ۖ عَٰلِمُ ٱلْغَيْبِ وَٱلشَّهَٰدَةِ ۖ هُوَ ٱلرَّحْمَٰنُ ٱلرَّحِيمُ",
+   "translation": "He is Allah, other than whom there is no deity, Knower of the unseen and the witnessed. He is the Entirely Merciful, the Especially Merciful."
+  },
+  {
+   "surah_num": 62,
+   "surah_name": "Al-Jumu'a",
+   "ayah_num": 9,
+   "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نُودِىَ لِلصَّلَوٰةِ مِن يَوْمِ ٱلْجُمُعَةِ فَٱسْعَوْا۟ إِلَىٰ ذِكْرِ ٱللَّهِ وَذَرُوا۟ ٱلْبَيْعَ ۚ ذَٰلِكُمْ خَيْرٌۭ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ",
+   "translation": "O you who have believed, when [the adhan] is called for the prayer on the day of Jumu'ah [Friday], then proceed to the remembrance of Allah and leave trade. That is better for you, if you only knew."
+  },
+  {
+   "surah_num": 63,
+   "surah_name": "Al-Munaafiqoon",
+   "ayah_num": 9,
+   "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُلْهِكُمْ أَمْوَٰلُكُمْ وَلَآ أَوْلَٰدُكُمْ عَن ذِكْرِ ٱللَّهِ ۚ وَمَن يَفْعَلْ ذَٰلِكَ فَأُو۟لَٰٓئِكَ هُمُ ٱلْخَٰسِرُونَ",
+   "translation": "O you who have believed, let not your wealth and your children divert you from remembrance of Allah. And whoever does that - then those are the losers."
+  },
+  {
+   "surah_num": 64,
+   "surah_name": "At-Taghaabun",
+   "ayah_num": 3,
+   "arabic": "خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ بِٱلْحَقِّ وَصَوَّرَكُمْ فَأَحْسَنَ صُوَرَكُمْ ۖ وَإِلَيْهِ ٱلْمَصِيرُ",
+   "translation": "He created the heavens and earth in truth and formed you and perfected your forms; and to Him is the [final] destination."
+  },
+  {
+   "surah_num": 64,
+   "surah_name": "At-Taghaabun",
+   "ayah_num": 4,
+   "arabic": "يَعْلَمُ مَا فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَيَعْلَمُ مَا تُسِرُّونَ وَمَا تُعْلِنُونَ ۚ وَٱللَّهُ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ",
+   "translation": "He knows what is within the heavens and earth and knows what you conceal and what you declare. And Allah is Knowing of that within the breasts."
+  },
+  {
+   "surah_num": 64,
+   "surah_name": "At-Taghaabun",
+   "ayah_num": 13,
+   "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+   "translation": "Allah - there is no deity except Him. And upon Allah let the believers rely."
+  },
+  {
+   "surah_num": 64,
+   "surah_name": "At-Taghaabun",
+   "ayah_num": 15,
+   "arabic": "إِنَّمَآ أَمْوَٰلُكُمْ وَأَوْلَٰدُكُمْ فِتْنَةٌۭ ۚ وَٱللَّهُ عِندَهُۥٓ أَجْرٌ عَظِيمٌۭ",
+   "translation": "Your wealth and your children are but a trial, and Allah has with Him a great reward."
+  },
+  {
+   "surah_num": 65,
+   "surah_name": "At-Talaaq",
+   "ayah_num": 12,
+   "arabic": "ٱللَّهُ ٱلَّذِى خَلَقَ سَبْعَ سَمَٰوَٰتٍۢ وَمِنَ ٱلْأَرْضِ مِثْلَهُنَّ يَتَنَزَّلُ ٱلْأَمْرُ بَيْنَهُنَّ لِتَعْلَمُوٓا۟ أَنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ وَأَنَّ ٱللَّهَ قَدْ أَحَاطَ بِكُلِّ شَىْءٍ عِلْمًۢا",
+   "translation": "It is Allah who has created seven heavens and of the earth, the like of them. [His] command descends among them so you may know that Allah is over all things competent and that Allah has encompassed all things in knowledge."
+  },
+  {
+   "surah_num": 67,
+   "surah_name": "Al-Mulk",
+   "ayah_num": 15,
+   "arabic": "هُوَ ٱلَّذِى جَعَلَ لَكُمُ ٱلْأَرْضَ ذَلُولًۭا فَٱمْشُوا۟ فِى مَنَاكِبِهَا وَكُلُوا۟ مِن رِّزْقِهِۦ ۖ وَإِلَيْهِ ٱلنُّشُورُ",
+   "translation": "It is He who made the earth tame for you - so walk among its slopes and eat of His provision - and to Him is the resurrection."
+  },
+  {
+   "surah_num": 67,
+   "surah_name": "Al-Mulk",
+   "ayah_num": 19,
+   "arabic": "أَوَلَمْ يَرَوْا۟ إِلَى ٱلطَّيْرِ فَوْقَهُمْ صَٰٓفَّٰتٍۢ وَيَقْبِضْنَ ۚ مَا يُمْسِكُهُنَّ إِلَّا ٱلرَّحْمَٰنُ ۚ إِنَّهُۥ بِكُلِّ شَىْءٍۭ بَصِيرٌ",
+   "translation": "Do they not see the birds above them with wings outspread and [sometimes] folded in? None holds them [aloft] except the Most Merciful. Indeed He is, of all things, Seeing."
+  },
+  {
+   "surah_num": 68,
+   "surah_name": "Al-Qalam",
+   "ayah_num": 7,
+   "arabic": "إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَن ضَلَّ عَن سَبِيلِهِۦ وَهُوَ أَعْلَمُ بِٱلْمُهْتَدِينَ",
+   "translation": "Indeed, your Lord is most knowing of who has gone astray from His way, and He is most knowing of the [rightly] guided."
+  },
+  {
+   "surah_num": 68,
+   "surah_name": "Al-Qalam",
+   "ayah_num": 34,
+   "arabic": "إِنَّ لِلْمُتَّقِينَ عِندَ رَبِّهِمْ جَنَّٰتِ ٱلنَّعِيمِ",
+   "translation": "Indeed, for the righteous with their Lord are the Gardens of Pleasure."
+  },
+  {
+   "surah_num": 75,
+   "surah_name": "Al-Qiyaama",
+   "ayah_num": 12,
+   "arabic": "إِلَىٰ رَبِّكَ يَوْمَئِذٍ ٱلْمُسْتَقَرُّ",
+   "translation": "To your Lord, that Day, is the [place of] permanence."
+  },
+  {
+   "surah_num": 76,
+   "surah_name": "Al-Insaan",
+   "ayah_num": 3,
+   "arabic": "إِنَّا هَدَيْنَٰهُ ٱلسَّبِيلَ إِمَّا شَاكِرًۭا وَإِمَّا كَفُورًا",
+   "translation": "Indeed, We guided him to the way, be he grateful or be he ungrateful."
+  },
+  {
+   "surah_num": 79,
+   "surah_name": "An-Naazi'aat",
+   "ayah_num": 44,
+   "arabic": "إِلَىٰ رَبِّكَ مُنتَهَىٰهَآ",
+   "translation": "To your Lord is its finality."
+  },
+  {
+   "surah_num": 85,
+   "surah_name": "Al-Burooj",
+   "ayah_num": 9,
+   "arabic": "ٱلَّذِى لَهُۥ مُلْكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ شَهِيدٌ",
+   "translation": "To whom belongs the dominion of the heavens and the earth. And Allah, over all things, is Witness."
+  },
+  {
+   "surah_num": 86,
+   "surah_name": "At-Taariq",
+   "ayah_num": 8,
+   "arabic": "إِنَّهُۥ عَلَىٰ رَجْعِهِۦ لَقَادِرٌۭ",
+   "translation": "Indeed, Allah, to return him [to life], is Able."
+  },
+  {
+   "surah_num": 89,
+   "surah_name": "Al-Fajr",
+   "ayah_num": 14,
+   "arabic": "إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ",
+   "translation": "Indeed, your Lord is in observation."
+  },
+  {
+   "surah_num": 95,
+   "surah_name": "At-Tin",
+   "ayah_num": 8,
+   "arabic": "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ",
+   "translation": "Is not Allah the most just of judges?"
+  },
+  {
+   "surah_num": 96,
+   "surah_name": "Al-Alaq",
+   "ayah_num": 8,
+   "arabic": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ",
+   "translation": "Indeed, to your Lord is the return."
+  },
+  {
+   "surah_num": 97,
+   "surah_name": "Al-Qadr",
+   "ayah_num": 5,
+   "arabic": "سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ",
+   "translation": "Peace it is until the emergence of dawn."
+  },
+  {
+   "surah_num": 98,
+   "surah_name": "Al-Bayyina",
+   "ayah_num": 7,
+   "arabic": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ",
+   "translation": "Indeed, they who have believed and done righteous deeds - those are the best of creatures."
+  },
+  {
+   "surah_num": 100,
+   "surah_name": "Al-Aadiyaat",
+   "ayah_num": 11,
+   "arabic": "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍۢ لَّخَبِيرٌۢ",
+   "translation": "Indeed, their Lord with them, that Day, is [fully] Acquainted."
+  }
+ ]
+}

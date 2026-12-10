@@ -1,6 +1,7 @@
 # Secrets & runtime state — never commit
 zernio_state.json
 quran_state.json
+quran_posted.json
 .env
 *.env
 

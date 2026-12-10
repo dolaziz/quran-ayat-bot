@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
-"""Quran ayat bot — posts a random ayah to X and/or Threads.
+"""Quran ayat bot — posts a curated ayah to Threads (@dailyquranic.verses via
+Zernio API). X (@DailyQuranTweet) posting is DISABLED as of 2026-12-10 — the
+code path is kept intact; use --platforms x or --platforms both to re-enable.
+
+Verses come from the hand-reviewed whitelist in data/quran_pool.json (every
+verse fits a single post on both platforms: no truncation, no threading). The
+live alquran.cloud API is only a fallback when the pool file is missing.
+
+Each platform is posted independently: an X failure never blocks Threads and
+vice versa. Exit code 1 if any platform that should have posted failed.
 
 X:    single tweet when verse fits 280 chars; else a reply-thread (no truncation).
 Threads: single post when verse fits 500 chars; else a thread sequence via
 Zernio threadItems (root + replies, no truncation).
 
 Both platforms are optional:
-  - X runs only when the `xurl` CLI is installed and authenticated.
+  - X runs when the `xurl` CLI is installed and authenticated.
   - Threads runs when zernio_state.json exists with an api_key + account_id.
 """
 import argparse
 import json
 import os
-import shutil
+import random
 import subprocess
 import sys
 import urllib.request
@@ -20,11 +29,13 @@ import urllib.error
 from datetime import datetime, timezone
 
 API_URL = "https://api.alquran.cloud/v1/ayah/random/editions/quran-uthmani,en.sahih"
-XURL = shutil.which("xurl") or "xurl"
+XURL = "/usr/local/bin/xurl"
 ZERNIO_URL = "https://zernio.com/api/v1/posts"
-ZERNIO_STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zernio_state.json")
-STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "quran_state.json")
-THREADS_HANDLE = os.environ.get("THREADS_HANDLE", "").strip().lstrip("@")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ZERNIO_STATE = os.path.join(BASE_DIR, "zernio_state.json")
+STATE_FILE = os.path.join(BASE_DIR, "quran_state.json")
+POOL_FILE = os.path.join(BASE_DIR, "data", "quran_pool.json")
+POSTED_LOG = os.path.join(BASE_DIR, "quran_posted.json")
 
 
 def record_success(platform):
@@ -100,7 +111,74 @@ def xurl_cmd(args):
 
 
 def get_tweet_id(result):
-    return json.loads(result).get("data", {}).get("id", "?")
+    tid = json.loads(result).get("data", {}).get("id")
+    if not tid:
+        # never report success without a real tweet id — the retry watchdog
+        # keys off record_success(), so a silent "?" would mask a failure.
+        raise RuntimeError(f"X returned no tweet id: {str(result)[:200]}")
+    return tid
+
+
+# ---------------------- curated verse pool ----------------------
+
+def load_pool():
+    """Load the curated whitelist, or None when it is missing/unreadable."""
+    try:
+        with open(POOL_FILE) as f:
+            data = json.load(f)
+        verses = data.get("verses") if isinstance(data, dict) else data
+        verses = [v for v in verses if v.get("arabic") and v.get("translation")]
+        return verses or None
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def _posted_history():
+    try:
+        with open(POSTED_LOG) as f:
+            hist = json.load(f)
+        return hist if isinstance(hist, list) else []
+    except (OSError, ValueError):
+        return []
+
+
+def record_posted(key):
+    hist = _posted_history()
+    hist.append(key)
+    tmp = POSTED_LOG + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(hist[-500:], f, indent=1)
+    os.replace(tmp, POSTED_LOG)
+
+
+def pick_ayah(record=True):
+    """Return (ayah, full text). Prefer the curated pool; avoid recent repeats."""
+    pool = load_pool()
+    if pool:
+        recent = set(_posted_history()[-max(1, len(pool) - 1):])
+        fresh = [v for v in pool if f"{v['surah_num']}:{v['ayah_num']}" not in recent]
+        ayah = random.choice(fresh or pool)
+        if record:
+            record_posted(f"{ayah['surah_num']}:{ayah['ayah_num']}")
+        full, _ = build_full(ayah)
+        return ayah, full
+
+    # Fallback: pull from the live API (only when the pool file is absent)
+    ayah = None
+    full = ""
+    for attempt in range(MAX_TRIES):
+        try:
+            ayah = extract(fetch_ayah())
+        except Exception:
+            if attempt == MAX_TRIES - 1:
+                raise
+            continue
+        full, _ = build_full(ayah)
+        if len(full) <= MAX_TWEET:
+            break
+    if record:
+        record_posted(f"{ayah['surah_num']}:{ayah['ayah_num']}")
+    return ayah, full
 
 
 def post_x(full, ayah):
@@ -204,63 +282,75 @@ def main():
     parser.add_argument(
         "--platforms",
         choices=["both", "x", "threads"],
-        default="both",
-        help="which platform(s) to post to (default: both)",
+        default="threads",
+        help="which platform(s) to post to (default: threads — X posting is disabled)",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="show exactly what would be posted without publishing anything",
     )
     args = parser.parse_args()
 
-    ayah = None
-    full = ""
-    for attempt in range(MAX_TRIES):
-        try:
-            ayah = extract(fetch_ayah())
-        except Exception:
-            if attempt == MAX_TRIES - 1:
-                raise
-            continue
-        full, ref = build_full(ayah)
-        if len(full) <= MAX_TWEET:
-            break
+    ayah, full = pick_ayah(record=not args.dry_run)
+    ref = f"— {ayah['surah_name']} {ayah['surah_num']}:{ayah['ayah_num']}"
 
     results = []
     urls = []
-    posted_any = False
+    errors = []
 
-    # X
+    # X — isolated: an X failure must never stop the Threads post
     if args.platforms in ("both", "x"):
-        if shutil.which("xurl"):
-            xid, xmode = post_x(full, ayah)
-            results.append(f"X: {xmode}, id {xid}")
-            urls.append("x: https://x.com/i/status/" + xid)
-            record_success("x")
-            posted_any = True
+        if args.dry_run:
+            results.append(f"X: dry-run, would post {len(full)} chars "
+                           f"({'single' if len(full) <= MAX_TWEET else 'thread'})")
         else:
-            results.append("X: skipped (xurl CLI not installed)")
+            try:
+                xid, xmode = post_x(full, ayah)
+                results.append(f"X: {xmode}, id {xid}")
+                urls.append("x: https://x.com/i/status/" + xid)
+                record_success("x")
+            except Exception as e:
+                errors.append(f"X failed: {e}")
 
-    # Threads (if Zernio configured)
+    # Threads — isolated: a Threads failure must never stop the X post
     if args.platforms in ("both", "threads"):
-        if load_zernio():
-            resp, tmode = post_threads(full, ayah)
-            record_success("threads")
-            post_id = None
-            if resp and resp.get("post"):
-                post_id = resp["post"].get("_id")
-            results.append(f"Threads: {tmode}, zernio_id {post_id}")
-            if THREADS_HANDLE:
-                urls.append(f"threads: https://www.threads.net/@{THREADS_HANDLE}")
-            posted_any = True
-        else:
+        if not load_zernio():
             results.append("Threads: skipped (no zernio_state.json)")
+        elif args.dry_run:
+            results.append(f"Threads: dry-run, would post {len(full)} chars "
+                           f"({'single' if len(full) <= THREADS_MAX else 'thread'})")
+        else:
+            try:
+                resp, tmode = post_threads(full, ayah)
+                record_success("threads")
+                post_id = resp["post"].get("_id") if isinstance(resp, dict) and resp.get("post") else None
+                results.append(f"Threads: {tmode}, zernio_id {post_id}")
+                urls.append("threads: https://www.threads.net/@dailyquranic.verses")
+            except Exception as e:
+                errors.append(f"Threads failed: {e}")
 
     preview = full.split("\n")[0][:60]
-    if posted_any:
-        print(f"✅ Posted ({len(full)} chars): {preview}")
+    if args.dry_run:
+        print(f"🔎 Dry run ({len(full)} chars): {preview}")
+        print("   " + ref)
+        print("   " + "-" * 40)
+        for line in full.split("\n"):
+            print("   " + line)
+        print("   " + "-" * 40)
+    elif errors and not urls:
+        print(f"❌ Posted nowhere ({len(full)} chars): {preview}")
+    elif errors:
+        print(f"⚠️ Partially posted ({len(full)} chars): {preview}")
     else:
-        print("⚠️  Nothing posted — no platform is configured.")
-        print(f"   Verse would have been ({len(full)} chars): {preview}")
-    print("   " + "\n   ".join(results))
-    for u in urls:
-        print("   " + u)
+        print(f"✅ Posted ({len(full)} chars): {preview}")
+
+    for line in results + urls:
+        print("   " + line)
+    if errors:
+        for e in errors:
+            print(f"   ❌ {e}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
