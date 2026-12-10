@@ -1,6 +1,6 @@
 # Quran Ayat Bot
 
-Posts a hand-curated Quran verse — Arabic (Uthmani script) + English translation (Sahih International) + surah reference — to **Threads**, with optional **X/Twitter** support.
+Posts a hand-curated Quran verse — Arabic (Uthmani script) + English translation (Saheeh International, revised edition) + surah reference — to **Threads**, with optional **X/Twitter** support.
 
 Built to post four times daily to Threads. Every verse in the curated pool fits a single post, so nothing is ever truncated or split. Long verses are still handled by automatic threading if you use them.
 
@@ -18,11 +18,12 @@ The verses are the words of Allah. The bot is built so that corrupted text can
 never be published:
 
 - **Independent cross-check.** `verify_quran_pool.py` re-verifies every verse
-  against a *different* publisher (api.quran.com `text_uthmani` + Sahih
+  against a *different* publisher (api.quran.com `text_uthmani` + Saheeh
   International), character by character — all diacritics and pause marks
   included. Only content-neutral equivalences are applied (tatweel, invisible
   characters, two recitation marks, one hamza spelling), and each one is
-  reported so nothing is hidden.
+  reported so nothing is hidden. **Both the Arabic and the English wording are
+  certified**; changing a single word of either fails.
 - **sha256 manifest.** Certification writes `data/quran_pool.manifest.json`
   pinning the exact bytes of each verse.
 - **Refusal at post time.** `quran_bot.py` recomputes the digest before every
@@ -42,7 +43,7 @@ them.
 - **Curated verse pool** (`data/quran_pool.json`) — hand-reviewed verses chosen so each one is a complete, standalone devotional passage. No fragmentary verses cut mid-sentence, no punishment-narrative ayat
 - **No repeats** — a rotation ledger (`quran_posted.json`) guarantees every verse in the pool posts before any verse is reused
 - **API fallback** — if the pool file is missing, a random ayah is fetched from the free [alquran.cloud](https://alquran.cloud) API (no key needed)
-- **Uthmani script + Sahih International** translation
+- **Uthmani script + Saheeh International** translation (revised edition)
 - **No truncation** — long verses automatically become a thread
   - Threads: `threadItems` thread sequence (500-char limit per post)
   - X: reply chain (280-char limit per tweet)

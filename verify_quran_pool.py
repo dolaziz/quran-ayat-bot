@@ -23,12 +23,11 @@ VERDICT RULES
       prefix (alquran.cloud prepends it to ayah 1 of every surah; that text is
       not part of the ayah). Al-Faatiha 1:1 is the Basmala, so it is exempt.
 
-  TRANSLATION (warning)
-      The pool publishes Sahih International as carried by alquran.cloud; the
-      Quran.com API carries the later revised edition of the same translation.
-      Wording differences are therefore *expected on a known subset* and are
-      listed, not silently tolerated — they never fail certification, because
-      the published edition is pinned by sha256 in the manifest instead.
+  TRANSLATION (fatal)
+      The pool publishes Saheeh International, revised edition (api.quran.com
+      resource 20) — the same edition this verifier reads — so the wording is
+      compared for equality too, after stripping footnote markup and folding
+      transliteration accents. A changed word fails certification.
 
 Usage:
   python3 verify_quran_pool.py            # verify + write manifest; exit 1 on FATAL
@@ -167,7 +166,7 @@ def main():
     basmala = next((v["arabic"] for v in verses
                     if v["surah_num"] == 1 and v["ayah_num"] == 1), None)
 
-    fatal, translation_notes, entries, seen, classes = [], [], [], set(), {}
+    fatal, entries, seen, classes = [], [], set(), {}
     source_error = None
 
     for v in verses:
@@ -207,9 +206,11 @@ def main():
                           "detail": first_divergence(ours, theirs),
                           "ours": ours, "source": theirs})
 
-        if norm_translation(v["translation"]) != norm_translation(ref["translation"]):
-            translation_notes.append({"key": key, "detail": first_divergence(
-                norm_translation(v["translation"]), norm_translation(ref["translation"]))})
+        our_t, their_t = norm_translation(v["translation"]), norm_translation(ref["translation"])
+        if our_t != their_t:
+            fatal.append({"key": key, "problem": "TRANSLATION DIVERGES",
+                          "detail": first_divergence(our_t, their_t),
+                          "ours": our_t, "source": their_t})
 
         entries.append({"key": key, "surah_name": v["surah_name"],
                         "digest": verse_digest(v["arabic"], v["translation"]),
@@ -222,9 +223,8 @@ def main():
 
     report = {
         "pool_size": len(verses),
-        "arabic_verified": len(entries) - len(fatal),
+        "certified": len(entries) - len(fatal),
         "fatal": fatal,
-        "translation_edition_variance": translation_notes,
         "equivalence_classes_used": classes,
         "min_threads_headroom": 500 - max(e["chars"] for e in entries) if entries else None,
     }
@@ -244,8 +244,8 @@ def main():
         manifest = {
             "generated_by": "verify_quran_pool.py",
             "arabic_source": "api.quran.com v4 text_uthmani (independent cross-check)",
-            "published_translation": "Sahih International as published by alquran.cloud (en.sahih); "
-                                     "Quran.com carries the later revised edition of the same translation",
+            "published_translation": "Saheeh International, revised edition "
+                                     "(api.quran.com resource 20)",
             "rule": "Arabic certified char-for-char after documented content-neutral equivalences only; "
                     "digests pin the exact published bytes.",
             "verses": entries,
@@ -258,13 +258,10 @@ def main():
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=1))
     elif not args.quiet:
-        print(f"✅ CERTIFIED — {len(entries)}/{len(verses)} verses match an independent source, "
-              f"character for character.")
+        print(f"✅ CERTIFIED — {len(entries)}/{len(verses)} verses match an independent source; "
+              f"Arabic and translation both character for character.")
         print(f"   equivalence classes applied: {classes or 'none — exact match'}")
         print(f"   min headroom to Threads' 500-char cap: {500 - max(e['chars'] for e in entries)} chars")
-        if translation_notes:
-            print(f"   ⚠️  {len(translation_notes)} verse(s) use the earlier Sahih International "
-                  f"edition than Quran.com's revised text (Arabic unaffected).")
         if not args.check:
             print(f"   manifest written: {MANIFEST_FILE}")
     return 0
