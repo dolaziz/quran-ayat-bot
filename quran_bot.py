@@ -19,6 +19,7 @@ Both platforms are optional:
   - Threads runs when zernio_state.json exists with an api_key + account_id.
 """
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -35,7 +36,9 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ZERNIO_STATE = os.path.join(BASE_DIR, "zernio_state.json")
 STATE_FILE = os.path.join(BASE_DIR, "quran_state.json")
 POOL_FILE = os.path.join(BASE_DIR, "data", "quran_pool.json")
+MANIFEST_FILE = os.path.join(BASE_DIR, "data", "quran_pool.manifest.json")
 POSTED_LOG = os.path.join(BASE_DIR, "quran_posted.json")
+INVISIBLES = "\ufeff\u200b\u200c\u200d"
 
 
 def record_success(platform):
@@ -117,6 +120,61 @@ def get_tweet_id(result):
         # keys off record_success(), so a silent "?" would mask a failure.
         raise RuntimeError(f"X returned no tweet id: {str(result)[:200]}")
     return tid
+
+
+# ---------------------- integrity gate ----------------------
+
+def verse_digest(arabic, translation):
+    """sha256 over exactly the bytes that get published."""
+    return hashlib.sha256(f"{arabic}\n\n{translation}".encode("utf-8")).hexdigest()
+
+
+def load_manifest_digests():
+    """{verse_key: sha256} from the certified manifest, or None if unusable."""
+    try:
+        with open(MANIFEST_FILE) as f:
+            manifest = json.load(f)
+        digests = {v["key"]: v["digest"] for v in manifest["verses"]}
+        return digests or None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def verify_verse_integrity(ayah):
+    """FAIL CLOSED. These are the words of Allah: publish only certified bytes.
+
+    Raises unless the verse's exact Arabic + translation match the sha256
+    recorded by verify_quran_pool.py against an independent source. A missing
+    manifest, an unlisted verse, or a single altered character all block the
+    post — silently skipping a scheduled post is always better than publishing
+    corrupted Quranic text.
+    """
+    key = f"{ayah['surah_num']}:{ayah['ayah_num']}"
+
+    if any(ch in ayah["arabic"] or ch in ayah["translation"] for ch in INVISIBLES):
+        raise RuntimeError(f"{key}: contains an invisible character")
+
+    digests = load_manifest_digests()
+    if digests is None:
+        raise RuntimeError(
+            "no usable integrity manifest (data/quran_pool.manifest.json) — "
+            "refusing to publish unverified Quranic text. Run: python3 verify_quran_pool.py"
+        )
+
+    expected = digests.get(key)
+    if not expected:
+        raise RuntimeError(
+            f"{key} is not in the certified manifest — refusing to publish it. "
+            "New verses must pass verify_quran_pool.py first."
+        )
+
+    actual = verse_digest(ayah["arabic"], ayah["translation"])
+    if actual != expected:
+        raise RuntimeError(
+            f"INTEGRITY FAILURE on {key}: text does not match the certified copy "
+            f"(expected {expected[:12]}…, got {actual[:12]}…) — refusing to publish."
+        )
+    return True
 
 
 # ---------------------- curated verse pool ----------------------
@@ -292,8 +350,20 @@ def main():
     )
     args = parser.parse_args()
 
-    ayah, full = pick_ayah(record=not args.dry_run)
+    ayah, full = pick_ayah(record=False)
+    key = f"{ayah['surah_num']}:{ayah['ayah_num']}"
     ref = f"— {ayah['surah_name']} {ayah['surah_num']}:{ayah['ayah_num']}"
+
+    # INTEGRITY GATE — the words of Allah are published only when certified.
+    # A refusal here is a deliberate, safe outcome: no post beats a corrupted one.
+    try:
+        verify_verse_integrity(ayah)
+    except Exception as e:
+        print(f"❌ Refusing to publish: {e}", file=sys.stderr)
+        sys.exit(3)
+
+    if not args.dry_run:
+        record_posted(key)
 
     results = []
     urls = []
@@ -333,6 +403,7 @@ def main():
     preview = full.split("\n")[0][:60]
     if args.dry_run:
         print(f"🔎 Dry run ({len(full)} chars): {preview}")
+        print("   ✅ integrity: matches the certified copy (sha256)")
         print("   " + ref)
         print("   " + "-" * 40)
         for line in full.split("\n"):

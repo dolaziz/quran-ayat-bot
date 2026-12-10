@@ -1,13 +1,13 @@
 {
  "version": 1,
- "curated_at": "2026-12-10T13:41:55+00:00",
+ "curated_at": "2026-12-10T13:46:01+00:00",
  "note": "Hand-reviewed whitelist for Threads (@dailyquranic.verses). X posting is disabled (2026-12-10), so verses use the Threads limit: every verse is <=480 chars against Threads' 500-char cap (>=20 chars headroom) and posts as a single post, no truncation and no threading. If X is ever re-enabled, verses over 280 chars post there as a reply-thread. To add verses, append objects with surah_num/surah_name/ayah_num/arabic/translation.",
  "verses": [
   {
    "surah_num": 1,
    "surah_name": "Al-Faatiha",
    "ayah_num": 1,
-   "arabic": "﻿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+   "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
    "translation": "In the name of Allah, the Entirely Merciful, the Especially Merciful."
   },
   {
@@ -693,7 +693,7 @@
    "surah_num": 49,
    "surah_name": "Al-Hujuraat",
    "ayah_num": 1,
-   "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُقَدِّمُوا۟ بَيْنَ يَدَىِ ٱللَّهِ وَرَسُولِهِۦ ۖ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ سَمِيعٌ عَلِيمٌۭ",
+   "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُقَدِّمُوا۟ بَيْنَ يَدَىِ ٱللَّهِ وَرَسُولِهِۦ ۖ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ سَمِيعٌ عَلِيمٌۭ",
    "translation": "O you who have believed, do not put [yourselves] before Allah and His Messenger but fear Allah. Indeed, Allah is Hearing and Knowing."
   },
   {

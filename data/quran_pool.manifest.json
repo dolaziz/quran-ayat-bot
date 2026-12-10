@@ -1,0 +1,806 @@
+{
+ "generated_by": "verify_quran_pool.py",
+ "arabic_source": "api.quran.com v4 text_uthmani (independent cross-check)",
+ "published_translation": "Sahih International as published by alquran.cloud (en.sahih); Quran.com carries the later revised edition of the same translation",
+ "rule": "Arabic certified char-for-char after documented content-neutral equivalences only; digests pin the exact published bytes.",
+ "verses": [
+  {
+   "key": "1:1",
+   "surah_name": "Al-Faatiha",
+   "digest": "e1f91c8cb96c7f86ff556f5c62b1694798cec6df1887c294a0d0263c0708c49b",
+   "chars": 127
+  },
+  {
+   "key": "2:128",
+   "surah_name": "Al-Baqara",
+   "digest": "89aa4fdebe356de7a2a0d24ea27a7c2fc8b02e3979cc0647bb5094d30fef04d2",
+   "chars": 414
+  },
+  {
+   "key": "2:147",
+   "surah_name": "Al-Baqara",
+   "digest": "ec8ee4271b714ec131f911e3588e2eeba5965fda85f6b939c181224e42817234",
+   "chars": 141
+  },
+  {
+   "key": "2:153",
+   "surah_name": "Al-Baqara",
+   "digest": "af9f9cab2473d64449fc0b62e1b2bc34b568e60a4c94a73cc7e5ca8280f5a720",
+   "chars": 227
+  },
+  {
+   "key": "2:172",
+   "surah_name": "Al-Baqara",
+   "digest": "f923dd1d8cee27794ff35f307f7542355606f8665d97fdc12e1567ce902517fd",
+   "chars": 294
+  },
+  {
+   "key": "2:218",
+   "surah_name": "Al-Baqara",
+   "digest": "cbfde60a0be4234ad8595f4921d9716ded084c73ef6ae318623fad473e84819f",
+   "chars": 339
+  },
+  {
+   "key": "2:225",
+   "surah_name": "Al-Baqara",
+   "digest": "59ed06e13ea8fe63558ce6ab2c9eea9feabdca0e29039d544038743244eea12b",
+   "chars": 336
+  },
+  {
+   "key": "2:238",
+   "surah_name": "Al-Baqara",
+   "digest": "c4ad7530e0b81d4ec0362e5ece94a5d82048df5068c7952dd01b9540d44c2333",
+   "chars": 230
+  },
+  {
+   "key": "2:263",
+   "surah_name": "Al-Baqara",
+   "digest": "6aa722030f81dc15217f9c599837ecf3b1b69885643c1e4fb2de086abbfa1702",
+   "chars": 240
+  },
+  {
+   "key": "3:2",
+   "surah_name": "Aal-i-Imraan",
+   "digest": "de36fb7a682da649e0ff68f6eeb9b085a652e7fe2176c2ec0274943218533453",
+   "chars": 157
+  },
+  {
+   "key": "3:5",
+   "surah_name": "Aal-i-Imraan",
+   "digest": "3aab4237b68b501b33fc50aa3066d8794df2f8427507b50831d868491f02137f",
+   "chars": 169
+  },
+  {
+   "key": "3:18",
+   "surah_name": "Aal-i-Imraan",
+   "digest": "ee9b5fe4ce1ad79558b4f6056042460296ef9dddb62d4da86fbd9bdd7b97be60",
+   "chars": 391
+  },
+  {
+   "key": "3:62",
+   "surah_name": "Aal-i-Imraan",
+   "digest": "5d65c67c5b4aed8463308d572991131c0b0dd9581146cbd653d34210889da343",
+   "chars": 268
+  },
+  {
+   "key": "3:67",
+   "surah_name": "Aal-i-Imraan",
+   "digest": "d512029678941c7593a7450b4f072d9386b1fcf6b61b8b9796e7f59b3a4f854b",
+   "chars": 296
+  },
+  {
+   "key": "3:114",
+   "surah_name": "Aal-i-Imraan",
+   "digest": "3c0d839ff1ed1aba07dbe0d7d1c09e5ae6012aac9925dd3a303b86ea2c5f0b10",
+   "chars": 347
+  },
+  {
+   "key": "3:190",
+   "surah_name": "Aal-i-Imraan",
+   "digest": "54954146b53078b611b0b8e0b03d31dc34db733013a1dfdf686611a5aad050cb",
+   "chars": 272
+  },
+  {
+   "key": "3:193",
+   "surah_name": "Aal-i-Imraan",
+   "digest": "1d82f1a5ec974ab65c36e178d45dfb326c88da4dc2280230df8373caf921fc6a",
+   "chars": 447
+  },
+  {
+   "key": "4:26",
+   "surah_name": "An-Nisaa",
+   "digest": "ac965ce5f2d047daed9cc14626150b7bfab094d124b2577bf0f39d4b71aac0aa",
+   "chars": 333
+  },
+  {
+   "key": "4:40",
+   "surah_name": "An-Nisaa",
+   "digest": "07bcb2a88657d84308b7999734865aab3b9685b5c0cb77588db23a50969a0099",
+   "chars": 300
+  },
+  {
+   "key": "4:58",
+   "surah_name": "An-Nisaa",
+   "digest": "1caa2441e1e9898094cdde8d3bc548cc300f781d5d64ef00fc617e810a708cd6",
+   "chars": 448
+  },
+  {
+   "key": "4:79",
+   "surah_name": "An-Nisaa",
+   "digest": "59f565632efe8f32847292100c89c0cf64b59c395b18c948060e468ab2dd914e",
+   "chars": 383
+  },
+  {
+   "key": "4:96",
+   "surah_name": "An-Nisaa",
+   "digest": "aa3b80fd1c2d3909f8a7f49caaab0b59d9199a84dfe77f020fb90969d2bebfee",
+   "chars": 205
+  },
+  {
+   "key": "4:134",
+   "surah_name": "An-Nisaa",
+   "digest": "48d74e408098adaba58adbab16ddb326f1561108644546cb65f87c6f2db42733",
+   "chars": 288
+  },
+  {
+   "key": "4:149",
+   "surah_name": "An-Nisaa",
+   "digest": "4f19bb1e35f4e180ed67a507d9a5bf3bfcd39f5fc3fee210b18f0fd5c05d7f55",
+   "chars": 241
+  },
+  {
+   "key": "4:174",
+   "surah_name": "An-Nisaa",
+   "digest": "62e342dff5f4150972d8c11de0d8c8191c64c42afef5f5bf6972bf65c6deb890",
+   "chars": 238
+  },
+  {
+   "key": "5:9",
+   "surah_name": "Al-Maaida",
+   "digest": "380875782b07710694b45fb806991b81cfd6562a51f4f4f9bfb9d5fc48533d67",
+   "chars": 233
+  },
+  {
+   "key": "5:16",
+   "surah_name": "Al-Maaida",
+   "digest": "6b79fd18ef58f5f8d08af5db9f8ef69a8d0716c7b156b8c8cebc143438e7d40e",
+   "chars": 368
+  },
+  {
+   "key": "6:95",
+   "surah_name": "Al-An'aam",
+   "digest": "f7ebb7234241b413b9fca2a91aaa942e5e7bb837715881f28e731e306bbedeb2",
+   "chars": 348
+  },
+  {
+   "key": "6:117",
+   "surah_name": "Al-An'aam",
+   "digest": "c16628e66c2e2d650b0d7cf769a481d8e6af5251fa01aadb27ca37ae4267ef44",
+   "chars": 219
+  },
+  {
+   "key": "7:196",
+   "surah_name": "Al-A'raaf",
+   "digest": "ba3d417701a8caff06ff152980a6fecc85f6768f4c73489cc0905def0acb5819",
+   "chars": 199
+  },
+  {
+   "key": "9:21",
+   "surah_name": "At-Tawba",
+   "digest": "54472e04e49aed5c41291d903659d327b5528573faec2427dbb9011b7d9fe522",
+   "chars": 238
+  },
+  {
+   "key": "9:104",
+   "surah_name": "At-Tawba",
+   "digest": "606bee62b97fb56273325c8717fa92b28e7cc0aca4ea114f3061c1652e05d758",
+   "chars": 331
+  },
+  {
+   "key": "9:116",
+   "surah_name": "At-Tawba",
+   "digest": "3cd3965f7bfc381f0b2520c59d6d869d6da6f1767f4b419d907e73ea3c5904e3",
+   "chars": 312
+  },
+  {
+   "key": "9:119",
+   "surah_name": "At-Tawba",
+   "digest": "90ef53245f578738f3b17b026678e3f5a781812549c7da17426199669ea13106",
+   "chars": 168
+  },
+  {
+   "key": "10:44",
+   "surah_name": "Yunus",
+   "digest": "2f8b521ef66b4782310bc72b27baad588782bcdb078ff2e3cd64e731fcd9497b",
+   "chars": 203
+  },
+  {
+   "key": "10:57",
+   "surah_name": "Yunus",
+   "digest": "acfeb5a1dcd8b0cb89bd289cb8168a262dc2d9fb8c2ae61176b5cc5a9356aaf7",
+   "chars": 299
+  },
+  {
+   "key": "14:36",
+   "surah_name": "Ibrahim",
+   "digest": "cfa159b552b1fcb0a18722326e6e4d838d0d3b18021ccd8dd31ea9f10efb391e",
+   "chars": 327
+  },
+  {
+   "key": "14:39",
+   "surah_name": "Ibrahim",
+   "digest": "e292b3bfdb726809a4fd8681e5f54c595f85a666c75e03fd1cfd43fb940e5f2e",
+   "chars": 248
+  },
+  {
+   "key": "14:40",
+   "surah_name": "Ibrahim",
+   "digest": "66eca1d45b873fb9973294df925f3e174d22854a8163459b4772f8ff8955b989",
+   "chars": 217
+  },
+  {
+   "key": "15:86",
+   "surah_name": "Al-Hijr",
+   "digest": "92f851319071cda49140cd53c800fbc71390acdf4cafa266a1d2934107d19cb5",
+   "chars": 106
+  },
+  {
+   "key": "16:3",
+   "surah_name": "An-Nahl",
+   "digest": "3e701f48a5b19b8f8781579cbb92f15ebaa53b35240d2cd302f15c0b2f09511d",
+   "chars": 181
+  },
+  {
+   "key": "16:48",
+   "surah_name": "An-Nahl",
+   "digest": "aea7f6aa290047684429e415b19fe4ddb187f6cc828a68f01f85014f25c7ec1e",
+   "chars": 320
+  },
+  {
+   "key": "16:50",
+   "surah_name": "An-Nahl",
+   "digest": "cc21346cafb2c6632b68cca7ede37677947bf440ef855f036887c1d1e763130a",
+   "chars": 155
+  },
+  {
+   "key": "16:99",
+   "surah_name": "An-Nahl",
+   "digest": "4dcb539dc76d0ba130cea80d2e47275022e737a054273b50ed9f020fe1e02d6a",
+   "chars": 203
+  },
+  {
+   "key": "16:120",
+   "surah_name": "An-Nahl",
+   "digest": "38d4f73aceb140587490020422c6243dc3cf44f0680127ccea5008abb3c33203",
+   "chars": 268
+  },
+  {
+   "key": "16:125",
+   "surah_name": "An-Nahl",
+   "digest": "07b6d2fa6eeef2bd64d9831bcb2843b2431ab0ee156cc242d038c449a42aa1b7",
+   "chars": 446
+  },
+  {
+   "key": "16:128",
+   "surah_name": "An-Nahl",
+   "digest": "650ef8c9ccb3a149361437a1e67ec8fae5e18109b0e8b5c7688c233f659368a3",
+   "chars": 161
+  },
+  {
+   "key": "17:21",
+   "surah_name": "Al-Israa",
+   "digest": "bfcbccf551139c4e5a7559e468b0595108eabac15d0275f5b340ba7ec3c8361c",
+   "chars": 280
+  },
+  {
+   "key": "17:25",
+   "surah_name": "Al-Israa",
+   "digest": "162e0c6a7b0fa252904ad36b5c88440ddae9f339fa637e51ba7ac074c655494f",
+   "chars": 299
+  },
+  {
+   "key": "17:66",
+   "surah_name": "Al-Israa",
+   "digest": "9368fd2d12105f0e5f9d955ac91091cf1bf76270af799a6b674c186d95645eb9",
+   "chars": 270
+  },
+  {
+   "key": "17:78",
+   "surah_name": "Al-Israa",
+   "digest": "45f9f2f0e844a30a87510480e08031c0e7502eb1ca093d2258829dd0eadbd7eb",
+   "chars": 324
+  },
+  {
+   "key": "18:13",
+   "surah_name": "Al-Kahf",
+   "digest": "8020602086ce00a9f4f63275706cd13ed47f6df47a95a90e9f26a6f157457a2f",
+   "chars": 280
+  },
+  {
+   "key": "18:46",
+   "surah_name": "Al-Kahf",
+   "digest": "62bc81e20824e9c50c432edf544bee266294994060a6d2500bb9a3f9394a6b70",
+   "chars": 304
+  },
+  {
+   "key": "19:67",
+   "surah_name": "Maryam",
+   "digest": "b8c057d1938d7dc4e53d844e5dd66b603d436bfe82b8dd3b16f07d3c89b0043a",
+   "chars": 169
+  },
+  {
+   "key": "20:5",
+   "surah_name": "Taa-Haa",
+   "digest": "9821efd3c7281f9f3f811a172771f3aea889bef9931ae521f2b69ede4560c016",
+   "chars": 112
+  },
+  {
+   "key": "20:8",
+   "surah_name": "Taa-Haa",
+   "digest": "40d493a5a54f8926563a960108d45c4b3f497bd1cf910ba8a489d729682558a6",
+   "chars": 150
+  },
+  {
+   "key": "20:14",
+   "surah_name": "Taa-Haa",
+   "digest": "6acce363ef167e7071c17a88cd2dfce6b02919408d40c6c6f52c3c6ab387d3f8",
+   "chars": 218
+  },
+  {
+   "key": "20:42",
+   "surah_name": "Taa-Haa",
+   "digest": "9d808fd3c9b570ae02e05b7d3a16e932eadc36149026594fe2186a4d319cf786",
+   "chars": 158
+  },
+  {
+   "key": "20:76",
+   "surah_name": "Taa-Haa",
+   "digest": "74e71f0ea552908977161c454a1acaa0436b9253fbd167ff55e52b8e66c65514",
+   "chars": 262
+  },
+  {
+   "key": "21:101",
+   "surah_name": "Al-Anbiyaa",
+   "digest": "2d25264b5b47a64dabacce593a4bc23527bc6e59d3d770e72f0d75c2b3986b3e",
+   "chars": 200
+  },
+  {
+   "key": "22:64",
+   "surah_name": "Al-Hajj",
+   "digest": "eaa8a2efc2dbbdb815cdfd7a68843f0c8ed5d8b5545fc3cef23be742c1c09881",
+   "chars": 234
+  },
+  {
+   "key": "22:75",
+   "surah_name": "Al-Hajj",
+   "digest": "879db8c0f605ef439486fc3fbe2b0cac6a8f63e9b8d0791ab83b30cb5e059ca9",
+   "chars": 214
+  },
+  {
+   "key": "24:30",
+   "surah_name": "An-Noor",
+   "digest": "c0cdb44377b833831b98266d66ececdb84e946d9c9f9889d2643564b33a120fc",
+   "chars": 321
+  },
+  {
+   "key": "25:59",
+   "surah_name": "Al-Furqaan",
+   "digest": "a04c7fd00e59e1a90373452f7e7ab06039e354f5a0c8ad0c25671aa360f8b246",
+   "chars": 355
+  },
+  {
+   "key": "27:62",
+   "surah_name": "An-Naml",
+   "digest": "72933aa4be55f16c782b89e65fa115e7b90132d3659afb730f9948bc7d6227d8",
+   "chars": 356
+  },
+  {
+   "key": "29:5",
+   "surah_name": "Al-Ankaboot",
+   "digest": "4b990963a95d1dfad490b2f2b75485f42a93eb7eac6aa2df7b942f83f8a8fc31",
+   "chars": 250
+  },
+  {
+   "key": "29:44",
+   "surah_name": "Al-Ankaboot",
+   "digest": "2d3a7c1214cf69326d7915b1be160b90dc2feccf90de132f087c8b566692ff20",
+   "chars": 215
+  },
+  {
+   "key": "29:45",
+   "surah_name": "Al-Ankaboot",
+   "digest": "35c6ac9a5c63457c0a192b92fb26b491c8ed4b8568ecc3d3f270ced400e78175",
+   "chars": 428
+  },
+  {
+   "key": "31:8",
+   "surah_name": "Luqman",
+   "digest": "2fcc0201f8f1214ced0456d20ae27e2b679edb5d39ffd8536a0973bef322df12",
+   "chars": 184
+  },
+  {
+   "key": "31:9",
+   "surah_name": "Luqman",
+   "digest": "4c1d5b4f9de97611fd8c96dbeb694f3b6d726a334bd299ac872103b9d1d2323b",
+   "chars": 208
+  },
+  {
+   "key": "31:17",
+   "surah_name": "Luqman",
+   "digest": "e9e08ccb89f1479df754cea88b883e81de2b16bf381f0dbc3340ccbb06e1ecd3",
+   "chars": 339
+  },
+  {
+   "key": "33:43",
+   "surah_name": "Al-Ahzaab",
+   "digest": "30263838760a3a375e4e12c2dc65bd0d47f6df23dbea3a045097849557ee91a6",
+   "chars": 331
+  },
+  {
+   "key": "33:54",
+   "surah_name": "Al-Ahzaab",
+   "digest": "a947f383d74b860a89f4fffa4d5b08623255aa2e8225827f159a0d56d0876c87",
+   "chars": 192
+  },
+  {
+   "key": "33:56",
+   "surah_name": "Al-Ahzaab",
+   "digest": "ddbcf16a038bb3abdc1c1b23eb4a5940f5f5b60b822940ddb5c73549be5f872f",
+   "chars": 342
+  },
+  {
+   "key": "33:70",
+   "surah_name": "Al-Ahzaab",
+   "digest": "25728bd27c6a201fc5a25ff2b18bfddc1777d5188d83b52a965cc8de969c0e97",
+   "chars": 177
+  },
+  {
+   "key": "34:2",
+   "surah_name": "Saba",
+   "digest": "c380acbae6462f34490824608458699d0d8fdbd214d142e31d9caf1694962d32",
+   "chars": 318
+  },
+  {
+   "key": "35:3",
+   "surah_name": "Faatir",
+   "digest": "9114acac7eca9d129189b5c189f5bae32b8a3c3cea178db0e1f317e3c739bd30",
+   "chars": 393
+  },
+  {
+   "key": "35:15",
+   "surah_name": "Faatir",
+   "digest": "7e24afaca27835f83aa83083c9d087223d7224c6d4f6dab25af5272c2a178aac",
+   "chars": 209
+  },
+  {
+   "key": "35:38",
+   "surah_name": "Faatir",
+   "digest": "b394023732727d42355f49de0e9180cf3d903d1b90045bb3fc3a617bb0739f0c",
+   "chars": 234
+  },
+  {
+   "key": "35:41",
+   "surah_name": "Faatir",
+   "digest": "730df005dd0dab557553e05f5901fa63014e1935271f40333987b55ab9301d87",
+   "chars": 360
+  },
+  {
+   "key": "36:81",
+   "surah_name": "Yaseen",
+   "digest": "f246fdb45973586685fbbc37df15707926ed8fb2a2632dde5f1ba3d7d7285102",
+   "chars": 278
+  },
+  {
+   "key": "37:5",
+   "surah_name": "As-Saaffaat",
+   "digest": "43bbce72a9d3dcf773487c30de51962b279c8fb7deaad06ee485ee96cd50a9f0",
+   "chars": 174
+  },
+  {
+   "key": "37:80",
+   "surah_name": "As-Saaffaat",
+   "digest": "4dabbc1ac79e26c956120cbb6936fabb134fe657ffbc65bcd7481bb65908391d",
+   "chars": 103
+  },
+  {
+   "key": "38:46",
+   "surah_name": "Saad",
+   "digest": "ca76d35c133458b6afc6abdeb3eff0a565bd568a5379163371f02de0c4a2d91d",
+   "chars": 159
+  },
+  {
+   "key": "38:54",
+   "surah_name": "Saad",
+   "digest": "4d5b3ae733fafe3298996e310ef8d41c2aa015160a763ddd8bb215969027dc72",
+   "chars": 123
+  },
+  {
+   "key": "39:18",
+   "surah_name": "Az-Zumar",
+   "digest": "27c76bc8ce90531fb7cd84a3a1feec3c57127d08e487a6378ea3e2ef3cbb247b",
+   "chars": 293
+  },
+  {
+   "key": "39:41",
+   "surah_name": "Az-Zumar",
+   "digest": "b9758bed11b27a8e340b9a4a8b3ec23cc60e869cafeb7e707d67b2c689bc343d",
+   "chars": 407
+  },
+  {
+   "key": "39:62",
+   "surah_name": "Az-Zumar",
+   "digest": "330be55950c73fefa350f179f41fa5adf9979abc2d4caeff6ccb439cf94096ad",
+   "chars": 172
+  },
+  {
+   "key": "40:8",
+   "surah_name": "Ghafir",
+   "digest": "a1aaf6467aa37c016f9166ed8cbb2bba8719e60164b62e9c00f59394a93183f6",
+   "chars": 407
+  },
+  {
+   "key": "40:61",
+   "surah_name": "Ghafir",
+   "digest": "ba58796eede68853ff14681dc81301aba996f43c4edc887c8777dc571aadf757",
+   "chars": 366
+  },
+  {
+   "key": "40:64",
+   "surah_name": "Ghafir",
+   "digest": "24c8c1a0c315be2852558329e2e6fc4c40dd9bfa03787d060686991a12262bc1",
+   "chars": 457
+  },
+  {
+   "key": "40:65",
+   "surah_name": "Ghafir",
+   "digest": "f335d2e9f8f9ae2c3921472db6ee70b4ba2610284aecd8e8c0d57e204a3c6128",
+   "chars": 291
+  },
+  {
+   "key": "41:8",
+   "surah_name": "Fussilat",
+   "digest": "638427a7a03ee5283cb01e194ff79ae7d59c20632e1d42354f174c033c990929",
+   "chars": 189
+  },
+  {
+   "key": "41:42",
+   "surah_name": "Fussilat",
+   "digest": "4fa5b167779f57b3ac3c089c9c812996a746c989cdb8bc98dc8ebf4347db6cb2",
+   "chars": 249
+  },
+  {
+   "key": "41:46",
+   "surah_name": "Fussilat",
+   "digest": "4d8bce6bd9fcb50736b5e7ad407863aa568b3263e649a98211923446bf4aeb5f",
+   "chars": 277
+  },
+  {
+   "key": "42:5",
+   "surah_name": "Ash-Shura",
+   "digest": "0ece3424ee014b1799829b7d7f0d4d023235a37d2d9757f82040ae74502dbc70",
+   "chars": 411
+  },
+  {
+   "key": "43:82",
+   "surah_name": "Az-Zukhruf",
+   "digest": "6a38149b87ca986f57371ccc3345579c67df9a637c4098fe6f0823731d7733d6",
+   "chars": 191
+  },
+  {
+   "key": "44:7",
+   "surah_name": "Ad-Dukhaan",
+   "digest": "5d889daac6d24b106bb2c06c5fa85215e36eebe940ada5ca415d58c75df63c29",
+   "chars": 177
+  },
+  {
+   "key": "49:1",
+   "surah_name": "Al-Hujuraat",
+   "digest": "09d010de49a8cfbbd6dcaa91d3d44eaa63cec188af35fa4774c0cfe1ce72b7cd",
+   "chars": 295
+  },
+  {
+   "key": "49:10",
+   "surah_name": "Al-Hujuraat",
+   "digest": "83e85439c5661b4d4601c4125d8bbd873db1b4787085176e18caec1c0f7ae216",
+   "chars": 252
+  },
+  {
+   "key": "49:13",
+   "surah_name": "Al-Hujuraat",
+   "digest": "f52915ef6c0f0d8f58299a33426af191ae9695aecd70631bd8b8fa7e6b256b91",
+   "chars": 467
+  },
+  {
+   "key": "49:18",
+   "surah_name": "Al-Hujuraat",
+   "digest": "1e8f9e61e2103c9b33e1ca64ec53f015921cc2977e8160bd0664db0e18049d70",
+   "chars": 223
+  },
+  {
+   "key": "50:33",
+   "surah_name": "Qaaf",
+   "digest": "be3031d08dcb547857d4b4fd3dc4162602498f33d9825c72903093080aa528c9",
+   "chars": 165
+  },
+  {
+   "key": "51:58",
+   "surah_name": "Adh-Dhaariyat",
+   "digest": "f88df7db60304eaf9773b3cc62507cc9b4e245a98ad3a0d4543c15b6d6e62929",
+   "chars": 165
+  },
+  {
+   "key": "54:55",
+   "surah_name": "Al-Qamar",
+   "digest": "148a653c001006a2bd70181aeeac602b18a96f48b73234184dfb80002c904e1e",
+   "chars": 123
+  },
+  {
+   "key": "55:60",
+   "surah_name": "Ar-Rahmaan",
+   "digest": "f7c4a0bd552a749c6ad1c7b192c3f44ee8f17f8c1e2998b305d1c18871b1836b",
+   "chars": 111
+  },
+  {
+   "key": "55:78",
+   "surah_name": "Ar-Rahmaan",
+   "digest": "d0ece7e33027b1154564bf6598b31b44216fec25ba5e2155ee9438f3685e0d45",
+   "chars": 136
+  },
+  {
+   "key": "57:5",
+   "surah_name": "Al-Hadid",
+   "digest": "12a17b20cf8d8d4b6989a11f6ec587483b130f8a14f6bfa4fec563ce0510b035",
+   "chars": 182
+  },
+  {
+   "key": "57:9",
+   "surah_name": "Al-Hadid",
+   "digest": "b0a89af31a598707725c4b05efcceac413aab47f6c61d6665bc337c9afb55d20",
+   "chars": 357
+  },
+  {
+   "key": "59:18",
+   "surah_name": "Al-Hashr",
+   "digest": "2ea91d6039a9c4442ce2b097d309fcb08e577c90d5d21212b81c33f6cb671477",
+   "chars": 341
+  },
+  {
+   "key": "59:22",
+   "surah_name": "Al-Hashr",
+   "digest": "ed585fd11a2b7986709380212ea6330a24b8b48588e20cb57af56e4248b4b262",
+   "chars": 272
+  },
+  {
+   "key": "62:9",
+   "surah_name": "Al-Jumu'a",
+   "digest": "4303860711f9a69d31d8acb931b766c957ab164ab60b1b6ee1d6722be459225e",
+   "chars": 408
+  },
+  {
+   "key": "63:9",
+   "surah_name": "Al-Munaafiqoon",
+   "digest": "a92a04bc837328a056496c08ff475e2a1638e554b415d835ac5eb580492c1872",
+   "chars": 337
+  },
+  {
+   "key": "64:3",
+   "surah_name": "At-Taghaabun",
+   "digest": "522de4b07600083eca159833d450a26aa078c0da7be0724583621cbf93a9b37a",
+   "chars": 247
+  },
+  {
+   "key": "64:4",
+   "surah_name": "At-Taghaabun",
+   "digest": "4fee011b010fa5f18bd6de056f9664acc0d1dc9bcc18ba25d0e1a0d0d7eccea2",
+   "chars": 292
+  },
+  {
+   "key": "64:13",
+   "surah_name": "At-Taghaabun",
+   "digest": "734dce0f48db1b4d8668dfd066d5e5eb7c96b086ee69a06e299bae1b79397401",
+   "chars": 181
+  },
+  {
+   "key": "64:15",
+   "surah_name": "At-Taghaabun",
+   "digest": "3d8563fc02664ac9704f90494d6c285d01593e39f86564b08d7dc3dbc7019d0e",
+   "chars": 196
+  },
+  {
+   "key": "65:12",
+   "surah_name": "At-Talaaq",
+   "digest": "693ccab32ccf5e8cf5811cfdcbd454f8cf02069b5b2587d1f7228228d821bafa",
+   "chars": 460
+  },
+  {
+   "key": "67:15",
+   "surah_name": "Al-Mulk",
+   "digest": "ecbfc28ccaeddfcb995753be0f8d81f85476d06d99fe779ab61f23548f478bc5",
+   "chars": 268
+  },
+  {
+   "key": "67:19",
+   "surah_name": "Al-Mulk",
+   "digest": "388bbd82bbb14749540cf0b0f04112c43b63c7b7ce70f26d6f675d6c0d5cb7b5",
+   "chars": 334
+  },
+  {
+   "key": "68:7",
+   "surah_name": "Al-Qalam",
+   "digest": "9164026547f8ca1c02211cb06f10358b4aa765df369231122f99735d5aac0af7",
+   "chars": 224
+  },
+  {
+   "key": "68:34",
+   "surah_name": "Al-Qalam",
+   "digest": "323f98e59627d03b4a0da26286d39e704aeab9f61a0a670dd2461494f0fedd70",
+   "chars": 146
+  },
+  {
+   "key": "75:12",
+   "surah_name": "Al-Qiyaama",
+   "digest": "e1c1e94ee5a38627e39814768625ae9cbbfd2b8a507c0cb296b4d6870b9b1590",
+   "chars": 115
+  },
+  {
+   "key": "76:3",
+   "surah_name": "Al-Insaan",
+   "digest": "ba7598fe43f1a16fce6071cbc54d489b7cb5ad5d368d28363ce9423c2388d33f",
+   "chars": 153
+  },
+  {
+   "key": "79:44",
+   "surah_name": "An-Naazi'aat",
+   "digest": "981233415490adeee50496f65c16bbe77eaa5682d4382088534e065c312427ba",
+   "chars": 81
+  },
+  {
+   "key": "85:9",
+   "surah_name": "Al-Burooj",
+   "digest": "c54cfc9432d40b2a6f2f834b80bae382b2604997cb21b8635c9ce6c885076b8f",
+   "chars": 205
+  },
+  {
+   "key": "86:8",
+   "surah_name": "At-Taariq",
+   "digest": "9429c1ed8b4885a432e29f64598d611dff4a88e3cbb1bd886efd923747698ab5",
+   "chars": 104
+  },
+  {
+   "key": "89:14",
+   "surah_name": "Al-Fajr",
+   "digest": "6d62383510edec87b62d81da835ad43a79e6bfd6913d5a8eff8ec6a9df3b2996",
+   "chars": 85
+  },
+  {
+   "key": "95:8",
+   "surah_name": "At-Tin",
+   "digest": "d087c470841afae5710ed12c3815ee29ca5e61f6351baef63dbe3abee122aea3",
+   "chars": 95
+  },
+  {
+   "key": "96:8",
+   "surah_name": "Al-Alaq",
+   "digest": "924714968076091b9ba606679502c9a2c8727858f6c1c5aee316ead2f09eecd3",
+   "chars": 86
+  },
+  {
+   "key": "97:5",
+   "surah_name": "Al-Qadr",
+   "digest": "65ae31374a1b0f433639c2affa37be9dcda47b3f222ec5117e362d24af0bd1cd",
+   "chars": 97
+  },
+  {
+   "key": "98:7",
+   "surah_name": "Al-Bayyina",
+   "digest": "ce5db204ddc444943e30393d24b603f6b4411ee4cf04446dc3b1d62d4ab306c1",
+   "chars": 201
+  },
+  {
+   "key": "100:11",
+   "surah_name": "Al-Aadiyaat",
+   "digest": "ac56a6a142530a28197c5d19e8baf63b199d5b3d7aa521632465e53bae2d1e75",
+   "chars": 131
+  }
+ ]
+}

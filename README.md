@@ -12,6 +12,31 @@ And We have certainly diversified for the people in this Qur'an...
 — Al-Isra 17:41
 ```
 
+## Textual integrity — fail closed
+
+The verses are the words of Allah. The bot is built so that corrupted text can
+never be published:
+
+- **Independent cross-check.** `verify_quran_pool.py` re-verifies every verse
+  against a *different* publisher (api.quran.com `text_uthmani` + Sahih
+  International), character by character — all diacritics and pause marks
+  included. Only content-neutral equivalences are applied (tatweel, invisible
+  characters, two recitation marks, one hamza spelling), and each one is
+  reported so nothing is hidden.
+- **sha256 manifest.** Certification writes `data/quran_pool.manifest.json`
+  pinning the exact bytes of each verse.
+- **Refusal at post time.** `quran_bot.py` recomputes the digest before every
+  post. A missing manifest, an uncertified verse, an altered diacritic, an
+  altered word of translation, or an injected invisible character all abort the
+  post with exit code 3. **No post is always better than a corrupted one.**
+- **Never hand-typed.** Verse text is only ever taken from a published Quran
+  text — never written, paraphrased or "fixed" by hand.
+- **Weekly re-certification** runs as a cron job, silent when healthy.
+
+To add verses: append them to `data/quran_pool.json`, then run
+`python3 verify_quran_pool.py`. Until that passes, the bot will refuse to post
+them.
+
 ## Features
 
 - **Curated verse pool** (`data/quran_pool.json`) — hand-reviewed verses chosen so each one is a complete, standalone devotional passage. No fragmentary verses cut mid-sentence, no punishment-narrative ayat
@@ -127,6 +152,8 @@ print(features.check("raqm"))   # should be True
 | File | Purpose |
 |---|---|
 | `data/quran_pool.json` | The curated verse whitelist — edit this to add or remove verses |
+| `data/quran_pool.manifest.json` | Certified sha256 of each verse, enforced before every post |
+| `verify_quran_pool.py` | Cross-checks the pool against an independent Quran source |
 | `zernio_state.json` | Zernio API key + Threads account ID (**never commit**) |
 | `quran_state.json` | Last-successful-post timestamps, used by the watchdog |
 | `quran_posted.json` | Rotation ledger, so verses aren't reused until the pool cycles |
