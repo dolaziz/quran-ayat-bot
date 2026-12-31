@@ -221,9 +221,10 @@ def main():
         print("Refusing to certify the pool. Nothing was written.", file=sys.stderr)
         return 2
 
+    bad_keys = {f_["key"] for f_ in fatal}
     report = {
         "pool_size": len(verses),
-        "certified": len(entries) - len(fatal),
+        "certified": sum(1 for e in entries if e["key"] not in bad_keys),
         "fatal": fatal,
         "equivalence_classes_used": classes,
         "min_threads_headroom": 500 - max(e["chars"] for e in entries) if entries else None,

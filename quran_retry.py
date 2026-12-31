@@ -23,6 +23,7 @@ import json
 import os
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
@@ -74,6 +75,17 @@ def resolve_slot(now):
     return best
 
 
+def _parse_iso_aware(value):
+    """Parse an ISO-8601 string into a timezone-aware datetime, or None."""
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return dt if dt.tzinfo is not None else None
+
+
 def zernio_threads_posts():
     """[(createdAt, post_id, status)] for the Threads account, or None if unavailable."""
     try:
@@ -83,10 +95,15 @@ def zernio_threads_posts():
     except (OSError, ValueError, KeyError):
         return None
 
+    acc_q = urllib.parse.quote(str(acc), safe="")
     posts_out = []
     for page in (1, 2):
+        url = (
+            f"{ZERNIO_URL}?limit=100&page={page}"
+            f"&platform=threads&accountId={acc_q}&sortBy=created-desc"
+        )
         req = urllib.request.Request(
-            f"{ZERNIO_URL}?limit=100&page={page}",
+            url,
             headers={"Authorization": f"Bearer {key}", "User-Agent": "hermes-quran-bot/1.0"},
         )
         try:
@@ -106,35 +123,32 @@ def zernio_threads_posts():
                     continue
                 if (plat.get("status") or p.get("status")) not in LIVE_STATES:
                     continue
-                created = p.get("createdAt")
-                if not created:
-                    continue
-                try:
-                    dt = datetime.fromisoformat(created.replace("Z", "+00:00"))
-                except ValueError:
+                dt = _parse_iso_aware(p.get("createdAt"))
+                if dt is None:
                     continue
                 posts_out.append((dt, p.get("_id"), plat.get("status") or p.get("status")))
+        if len(posts) < 100:
+            break
     return posts_out
 
 
 def verify_threads_on_zernio(slot_start, state):
-    """True when Zernio shows a Threads post at/after slot_start.
+    """Verify whether Zernio shows a Threads post at/after slot_start.
 
-    Heals the local state file when the post exists remotely but the run that
-    made it never recorded success (the duplicate-post failure mode).
+    Returns True when a live post exists (and heals local state), False when
+    Zernio responded cleanly with no matching post, or None when Zernio could
+    not be queried (caller must NOT blindly retry on None).
     """
     posts = zernio_threads_posts()
+    if posts is None:
+        return None
     if not posts:
         return False
     hits = [p for p in posts if p[0] >= slot_start]
     if not hits:
         return False
     newest = max(hits, key=lambda p: p[0])
-    last_ok = state.get("threads_last_ok")
-    try:
-        have = datetime.fromisoformat(last_ok) if last_ok else None
-    except ValueError:
-        have = None
+    have = _parse_iso_aware(state.get("threads_last_ok"))
     if have is None or have < newest[0]:
         state["threads_last_ok"] = newest[0].isoformat()
         state["threads_reconciled_from_zernio"] = newest[1]
@@ -144,20 +158,28 @@ def verify_threads_on_zernio(slot_start, state):
     return True
 
 
-def missing_platforms(slot_hour, st, slot_start):
+def check_slot(slot_hour, st, slot_start):
+    """Return (missing, unverified) platform lists for the given slot."""
     missing = []
+    unverified = []
     for p in SLOTS[slot_hour]:
-        last = st.get(f"{p}_last_ok")
-        ok = False
-        if last:
-            try:
-                ok = datetime.fromisoformat(last) >= slot_start
-            except ValueError:
-                ok = False
-        if not ok and p == "threads" and verify_threads_on_zernio(slot_start, st):
-            ok = True
+        last_dt = _parse_iso_aware(st.get(f"{p}_last_ok"))
+        ok = last_dt is not None and last_dt >= slot_start
+        if not ok and p == "threads":
+            verified = verify_threads_on_zernio(slot_start, st)
+            if verified is True:
+                ok = True
+            elif verified is None:
+                unverified.append(p)
+                continue
         if not ok:
             missing.append(p)
+    return missing, unverified
+
+
+def missing_platforms(slot_hour, st, slot_start):
+    """Return platforms confirmed missing for the given slot (excluding unverified)."""
+    missing, _ = check_slot(slot_hour, st, slot_start)
     return missing
 
 
@@ -184,8 +206,13 @@ def main():
         slot_hour = slot_start.hour
 
     st = load_state()
-    missing = missing_platforms(slot_hour, st, slot_start)
+    missing, unverified = check_slot(slot_hour, st, slot_start)
+    if unverified:
+        print(f"⚠️  Cannot verify slot {slot_hour:02d}:00 SGT on {', '.join(unverified)} "
+              f"— skipping retry for those platform(s) to avoid duplicates.")
     if not missing:
+        if unverified:
+            sys.exit(1)
         return  # silent: slot already posted
 
     platforms = ",".join(missing)
@@ -196,12 +223,18 @@ def main():
         return
 
     cmd = [sys.executable, BOT, "--platforms", platforms_arg]
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+    except subprocess.TimeoutExpired:
+        print(f"❌ Retry for slot {slot_hour:02d}:00 SGT timed out ({platforms})")
+        sys.exit(1)
     if proc.returncode == 0:
         print(f"🔄 Retried missed slot {slot_hour:02d}:00 SGT ({platforms}):\n{proc.stdout.strip()}")
     else:
         print(f"❌ Retry for slot {slot_hour:02d}:00 SGT failed ({platforms}):\n"
               f"{proc.stdout.strip()}\n{proc.stderr.strip()}")
+        sys.exit(1)
+    if unverified:
         sys.exit(1)
 
 
