@@ -39,6 +39,7 @@ POOL_FILE = os.path.join(BASE_DIR, "data", "quran_pool.json")
 MANIFEST_FILE = os.path.join(BASE_DIR, "data", "quran_pool.manifest.json")
 POSTED_LOG = os.path.join(BASE_DIR, "quran_posted.json")
 INVISIBLES = "\ufeff\u200b\u200c\u200d"
+THREADS_HANDLE = os.environ.get("THREADS_HANDLE", "dailyquranic.verses").lstrip("@")
 
 
 def record_success(platform):
@@ -87,14 +88,30 @@ def build_full(ayah):
     return f"{ayah['arabic']}\n\n{ayah['translation']}\n\n{ref}", ref
 
 
-def chunk_text(text, max_len=CHUNK_MAX):
-    """Split text at whitespace into chunks each <= max_len."""
+def x_weighted_len(text):
+    """Approximate X (twitter-text v3) weighted character length without mutating text.
+
+    Code points in U+0000..U+10FF, U+2000..U+200D, U+2010..U+201F, U+2032..U+2037
+    have weight 1; all others (e.g. 'ḥ' U+1E25, 'ṣ' U+1E63, '…' U+2026, emoji) have weight 2.
+    """
+    total = 0
+    for ch in text:
+        cp = ord(ch)
+        if cp <= 0x10FF or 0x2000 <= cp <= 0x200D or 0x2010 <= cp <= 0x201F or 0x2032 <= cp <= 0x2037:
+            total += 1
+        else:
+            total += 2
+    return total
+
+
+def chunk_text(text, max_len=CHUNK_MAX, len_fn=len):
+    """Split text at whitespace into chunks each <= max_len (measured by len_fn)."""
     words = text.split()
     chunks, cur = [], ""
     for w in words:
         if not cur:
             cur = w
-        elif len(cur) + 1 + len(w) <= max_len:
+        elif len_fn(cur + " " + w) <= max_len:
             cur += " " + w
         else:
             chunks.append(cur)
@@ -129,24 +146,33 @@ def verse_digest(arabic, translation):
     return hashlib.sha256(f"{arabic}\n\n{translation}".encode("utf-8")).hexdigest()
 
 
-def load_manifest_digests():
-    """{verse_key: sha256} from the certified manifest, or None if unusable."""
+def load_manifest_entries():
+    """{verse_key: entry_dict} from the certified manifest, or None if unusable."""
     try:
         with open(MANIFEST_FILE) as f:
             manifest = json.load(f)
-        digests = {v["key"]: v["digest"] for v in manifest["verses"]}
-        return digests or None
+        entries = {v["key"]: v for v in manifest["verses"] if v.get("key") and v.get("digest")}
+        return entries or None
     except (OSError, ValueError, KeyError, TypeError):
         return None
+
+
+def load_manifest_digests():
+    """{verse_key: sha256} from the certified manifest, or None if unusable."""
+    entries = load_manifest_entries()
+    if entries is None:
+        return None
+    return {k: v["digest"] for k, v in entries.items()}
 
 
 def verify_verse_integrity(ayah):
     """FAIL CLOSED. These are the words of Allah: publish only certified bytes.
 
     Raises unless the verse's exact Arabic + translation match the sha256
-    recorded by verify_quran_pool.py against an independent source. A missing
-    manifest, an unlisted verse, or a single altered character all block the
-    post — silently skipping a scheduled post is always better than publishing
+    recorded by verify_quran_pool.py against an independent source (and its
+    surah_name matches the manifest entry when present). A missing manifest,
+    an unlisted verse, or a single altered character all block the post —
+    silently skipping a scheduled post is always better than publishing
     corrupted Quranic text.
     """
     key = f"{ayah['surah_num']}:{ayah['ayah_num']}"
@@ -154,25 +180,33 @@ def verify_verse_integrity(ayah):
     if any(ch in ayah["arabic"] or ch in ayah["translation"] for ch in INVISIBLES):
         raise RuntimeError(f"{key}: contains an invisible character")
 
-    digests = load_manifest_digests()
-    if digests is None:
+    entries = load_manifest_entries()
+    if entries is None:
         raise RuntimeError(
             "no usable integrity manifest (data/quran_pool.manifest.json) — "
             "refusing to publish unverified Quranic text. Run: python3 verify_quran_pool.py"
         )
 
-    expected = digests.get(key)
-    if not expected:
+    entry = entries.get(key)
+    if not entry:
         raise RuntimeError(
             f"{key} is not in the certified manifest — refusing to publish it. "
             "New verses must pass verify_quran_pool.py first."
         )
 
+    expected = entry["digest"]
     actual = verse_digest(ayah["arabic"], ayah["translation"])
     if actual != expected:
         raise RuntimeError(
             f"INTEGRITY FAILURE on {key}: text does not match the certified copy "
             f"(expected {expected[:12]}…, got {actual[:12]}…) — refusing to publish."
+        )
+
+    expected_surah = entry.get("surah_name")
+    if expected_surah is not None and ayah.get("surah_name") != expected_surah:
+        raise RuntimeError(
+            f"INTEGRITY FAILURE on {key}: surah_name does not match the certified manifest "
+            f"(expected {expected_surah!r}, got {ayah.get('surah_name')!r}) — refusing to publish."
         )
     return True
 
@@ -241,18 +275,18 @@ def pick_ayah(record=True):
 
 def post_x(full, ayah):
     """Post to X: single tweet if fits, else thread. Returns (first_id, mode)."""
-    if len(full) <= MAX_TWEET:
+    if x_weighted_len(full) <= MAX_TWEET:
         result = xurl_cmd(["post", full])
         return get_tweet_id(result), "single"
     ref = f"— {ayah['surah_name']} {ayah['surah_num']}:{ayah['ayah_num']}"
-    arabic_parts = chunk_text(ayah["arabic"])
-    trans_parts = chunk_text(ayah["translation"])
+    arabic_parts = chunk_text(ayah["arabic"], max_len=CHUNK_MAX, len_fn=x_weighted_len)
+    trans_parts = chunk_text(ayah["translation"], max_len=CHUNK_MAX, len_fn=x_weighted_len)
     parts = []
     for i, p in enumerate(arabic_parts):
         parts.append(p + " …" if i < len(arabic_parts) - 1 else p)
     for i, p in enumerate(trans_parts):
         parts.append(p + " …" if i < len(trans_parts) - 1 else p)
-    if len(parts[-1]) + 2 + len(ref) <= MAX_TWEET:
+    if x_weighted_len(parts[-1] + "\n\n" + ref) <= MAX_TWEET:
         parts[-1] = parts[-1] + "\n\n" + ref
     else:
         parts.append(ref)
@@ -279,21 +313,40 @@ def load_zernio():
     return None
 
 
+def get_zernio_post_id(resp):
+    """Extract the created Zernio post id, or raise if the response is invalid."""
+    if not isinstance(resp, dict):
+        raise RuntimeError(f"Zernio returned unexpected response: {str(resp)[:200]}")
+    post = resp.get("post")
+    pid = None
+    if isinstance(post, dict):
+        pid = post.get("_id") or post.get("id")
+    if not pid:
+        pid = resp.get("_id") or resp.get("id")
+    if not pid:
+        raise RuntimeError(f"Zernio returned no post id: {str(resp)[:200]}")
+    return pid
+
+
 def zernio_post(parts):
     """Post to Threads via Zernio. parts is a list of text chunks:
     [single] for one post, or [root, reply1, ...] for a thread sequence."""
     st = load_zernio()
     if not st:
         return None
+    platform_entry = {"platform": "threads", "accountId": st["account_id"]}
     payload = {
-        "platforms": [{"platform": "threads", "accountId": st["account_id"]}],
+        "platforms": [platform_entry],
         "publishNow": True,
+        "content": parts[0],
     }
-    if len(parts) == 1:
-        payload["content"] = parts[0]
-    else:
-        payload["content"] = parts[0]
-        payload["threadItems"] = [{"content": p} for p in parts]
+    if len(parts) > 1:
+        # Zernio v1 ignores root-level threadItems; per-platform options live
+        # in platforms[].platformSpecificData. Top-level content stays set for
+        # Zernio's duplicate check and topic hashtag handling.
+        platform_entry["platformSpecificData"] = {
+            "threadItems": [{"content": p} for p in parts]
+        }
     req = urllib.request.Request(
         ZERNIO_URL,
         data=json.dumps(payload).encode(),
@@ -362,9 +415,6 @@ def main():
         print(f"❌ Refusing to publish: {e}", file=sys.stderr)
         sys.exit(3)
 
-    if not args.dry_run:
-        record_posted(key)
-
     results = []
     urls = []
     errors = []
@@ -372,8 +422,9 @@ def main():
     # X — isolated: an X failure must never stop the Threads post
     if args.platforms in ("both", "x"):
         if args.dry_run:
-            results.append(f"X: dry-run, would post {len(full)} chars "
-                           f"({'single' if len(full) <= MAX_TWEET else 'thread'})")
+            xw = x_weighted_len(full)
+            results.append(f"X: dry-run, would post {len(full)} chars / {xw} weighted "
+                           f"({'single' if xw <= MAX_TWEET else 'thread'})")
         else:
             try:
                 xid, xmode = post_x(full, ayah)
@@ -386,19 +437,25 @@ def main():
     # Threads — isolated: a Threads failure must never stop the X post
     if args.platforms in ("both", "threads"):
         if not load_zernio():
-            results.append("Threads: skipped (no zernio_state.json)")
+            if args.dry_run:
+                results.append("Threads: skipped (no zernio_state.json)")
+            else:
+                errors.append("Threads failed: missing or invalid zernio_state.json")
         elif args.dry_run:
             results.append(f"Threads: dry-run, would post {len(full)} chars "
                            f"({'single' if len(full) <= THREADS_MAX else 'thread'})")
         else:
             try:
                 resp, tmode = post_threads(full, ayah)
+                post_id = get_zernio_post_id(resp)
                 record_success("threads")
-                post_id = resp["post"].get("_id") if isinstance(resp, dict) and resp.get("post") else None
                 results.append(f"Threads: {tmode}, zernio_id {post_id}")
-                urls.append("threads: https://www.threads.net/@dailyquranic.verses")
+                urls.append(f"threads: https://www.threads.net/@{THREADS_HANDLE}")
             except Exception as e:
                 errors.append(f"Threads failed: {e}")
+
+    if not args.dry_run and urls:
+        record_posted(key)
 
     preview = full.split("\n")[0][:60]
     if args.dry_run:
