@@ -25,7 +25,7 @@ FONT_EN = "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf"
 
 
 def fetch_ayah():
-    req = urllib.request.Request(API_URL, headers={"User-Agent": "hermes-quran-bot/1.0"})
+    req = urllib.request.Request(API_URL, headers={"User-Agent": "hermes-quran-bot/1.1"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         return json.load(resp)
 

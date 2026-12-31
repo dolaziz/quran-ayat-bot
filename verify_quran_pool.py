@@ -51,7 +51,7 @@ POOL_FILE = os.path.join(BASE, "data", "quran_pool.json")
 MANIFEST_FILE = os.path.join(BASE, "data", "quran_pool.manifest.json")
 VERSE_URL = ("https://api.quran.com/api/v4/verses/by_key/{key}"
              "?fields=text_uthmani&translations=20")   # resource 20 = Sahih International
-USER_AGENT = "hermes-quran-bot-verify/1.0"
+USER_AGENT = "hermes-quran-bot-verify/1.1"
 
 INVISIBLES = "\ufeff\u200b\u200c\u200d"
 AUX_MARKS = "\u06ed\u06e2"        # small low meem · small high meem isolated form

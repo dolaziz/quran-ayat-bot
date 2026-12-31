@@ -62,7 +62,7 @@ MAX_TRIES = 6
 
 
 def fetch_ayah():
-    req = urllib.request.Request(API_URL, headers={"User-Agent": "hermes-quran-bot/1.0"})
+    req = urllib.request.Request(API_URL, headers={"User-Agent": "hermes-quran-bot/1.1"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.load(resp)
 
@@ -353,7 +353,7 @@ def zernio_post(parts):
         headers={
             "Authorization": f"Bearer {st['api_key']}",
             "Content-Type": "application/json",
-            "User-Agent": "hermes-quran-bot/1.0",
+            "User-Agent": "hermes-quran-bot/1.1",
         },
         method="POST",
     )

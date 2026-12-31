@@ -104,7 +104,7 @@ def zernio_threads_posts():
         )
         req = urllib.request.Request(
             url,
-            headers={"Authorization": f"Bearer {key}", "User-Agent": "hermes-quran-bot/1.0"},
+            headers={"Authorization": f"Bearer {key}", "User-Agent": "hermes-quran-bot/1.1"},
         )
         try:
             with urllib.request.urlopen(req, timeout=45) as resp:
